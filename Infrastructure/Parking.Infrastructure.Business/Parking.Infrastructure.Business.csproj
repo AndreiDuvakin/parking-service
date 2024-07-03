@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Application\Parking.Application.Interfaces\Parking.Application.Interfaces.csproj" />
+    <ProjectReference Include="..\..\Domain\Parking.Domain.Core\Parking.Domain.Core.csproj" />
+  </ItemGroup>
+
+</Project>

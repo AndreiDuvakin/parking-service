@@ -3,7 +3,7 @@ using Parking.Domain.Interfaces;
 
 namespace Parking.Infrastructure.Data
 {
-    public class OrdersRepository
+    public class OrdersRepository : IOrdersRepository
     {
         private readonly ApplicationDbContext _context;
 
