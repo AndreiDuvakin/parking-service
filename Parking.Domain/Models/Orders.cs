@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 
 
-namespace MyWebApi.Models
+namespace Parking.Domain.Models
 {
     public class Order
     {

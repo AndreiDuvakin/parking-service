@@ -1,6 +1,6 @@
-using MyWebApi.Models;
+using Parking.Domain.Models;
 
-namespace MyWebApi.Data.Repositories
+namespace Parking.Repositories
 {
     public interface IStaffRepository
     {

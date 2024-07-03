@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using MyWebApi.Models;
 
-namespace MyWebApi.Data
+namespace Parking
 {
     public class ApplicationDbContext : DbContext
     {
