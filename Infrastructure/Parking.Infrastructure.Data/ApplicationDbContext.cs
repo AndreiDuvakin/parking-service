@@ -21,6 +21,17 @@ namespace Parking.Infrastructure.Data
         public DbSet<Post> Posts { get; set; }
         public DbSet<Staff> Staff { get; set; }
 
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            if (!optionsBuilder.IsConfigured)
+            {
+                optionsBuilder.UseNpgsql(
+                    "Host=188.68.221.227;Port=5432;Database=parking_db;Username=parking_user;Password=cf23-h-5n-bq-43f-g65-n—wda3fkjn45jhg4;",
+                    options => options.MigrationsAssembly("Parking")
+                );
+            }
+        }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
