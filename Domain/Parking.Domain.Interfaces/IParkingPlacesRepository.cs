@@ -1,6 +1,6 @@
-using Parking.Domain.Models;
+using Parking.Domain.Core;
 
-namespace Parking.Repositories
+namespace Parking.Domain.Interfaces
 {
     public interface IParkingPlacesRepository
     {

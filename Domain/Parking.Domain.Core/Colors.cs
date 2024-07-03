@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 
 
-namespace Parking.Domain.Models
+namespace Parking.Domain.Core
 {
     public class Color
 	{
