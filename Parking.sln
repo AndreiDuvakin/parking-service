@@ -18,6 +18,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastru
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Parking.Infrastructure.Data", "Infrastructure\Parking.Infrastructure.Data\Parking.Infrastructure.Data.csproj", "{AF113CA7-7013-4FC3-94F4-9511B261863A}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{AF27DF57-1555-4FB3-9168-CB8D119DE745}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Parking.Application.Interfaces", "Application\Parking.Application.Interfaces\Parking.Application.Interfaces.csproj", "{13EF59A1-9F5F-4B15-8B63-7BBB41639ABA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -40,6 +44,10 @@ Global
 		{AF113CA7-7013-4FC3-94F4-9511B261863A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AF113CA7-7013-4FC3-94F4-9511B261863A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AF113CA7-7013-4FC3-94F4-9511B261863A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{13EF59A1-9F5F-4B15-8B63-7BBB41639ABA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{13EF59A1-9F5F-4B15-8B63-7BBB41639ABA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{13EF59A1-9F5F-4B15-8B63-7BBB41639ABA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{13EF59A1-9F5F-4B15-8B63-7BBB41639ABA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -48,6 +56,7 @@ Global
 		{92153886-B439-4EBC-B3E6-BABD859EB23E} = {94B21F14-4988-4020-904D-2635D27B2D16}
 		{6A1CCEDC-756E-41D5-8500-FB33811F4056} = {94B21F14-4988-4020-904D-2635D27B2D16}
 		{AF113CA7-7013-4FC3-94F4-9511B261863A} = {D7A04DEE-B476-42DC-902A-25A1089C74A3}
+		{13EF59A1-9F5F-4B15-8B63-7BBB41639ABA} = {AF27DF57-1555-4FB3-9168-CB8D119DE745}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {699663BC-4202-4000-A32F-C9C7FA92A49F}
