@@ -25,7 +25,7 @@ namespace Parking.Infrastructure.Data
 
         public void Update(Model model)
         {
-            _context.Models.Update(mark);
+            _context.Models.Update(model);
             _context.SaveChanges();
         }
 
