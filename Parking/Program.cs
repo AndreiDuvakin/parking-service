@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Parking.Infrastructure.Data;
 using Parking.Domain.Interfaces;
-
+using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +16,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(
         b => b.MigrationsAssembly("Parking")
     )
 );
+
 // Register your repositories
 builder.Services.AddScoped<ICarsRepository, CarsRepository>();
 builder.Services.AddScoped<IColorsRepository, ColorsRepository>();
@@ -28,12 +29,33 @@ builder.Services.AddScoped<IParkingPlacesRepository, ParkingPlacesRepository>();
 builder.Services.AddScoped<IPostsRepository, PostsRepository>();
 builder.Services.AddScoped<IStaffRepository, StaffRepository>();
 
+// Register Swagger services
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Parking API", Version = "v1" });
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
+    app.UseSwagger();
+    app.UseSwaggerUI(c =>
+    {
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "Parking API v1");
+        c.RoutePrefix = string.Empty; // Swagger будет доступен по адресу http://localhost:<port>
+    });
+}
+else
+{
+    app.UseSwagger();
+    app.UseSwaggerUI(c =>
+    {
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "Parking API v1");
+    });
 }
 
 app.UseHttpsRedirection();
