@@ -2,7 +2,7 @@
 
 namespace Parking.Infrastructure.Business
 {
-    public class Floors : IFloors
+    public class FloorsBusiness : IFloorsBusiness
     {
     }
 }

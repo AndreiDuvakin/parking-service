@@ -2,7 +2,7 @@
 
 namespace Parking.Infrastructure.Business
 {
-    public class Cars : ICars
+    public class CarsBusiness : ICarsBusiness
     {
     }
 }

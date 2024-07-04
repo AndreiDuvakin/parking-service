@@ -1,6 +1,6 @@
 ﻿namespace Parking.Application.Interfaces
 {
-    public interface IMarks
+    public interface IPostsBusiness
     {
     }
 }

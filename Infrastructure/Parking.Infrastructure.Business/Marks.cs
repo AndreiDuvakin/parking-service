@@ -2,7 +2,7 @@
 
 namespace Parking.Infrastructure.Business
 {
-    public class Marks : IMarks
+    public class MarksBusiness : IMarksBusiness
     {
     }
 }

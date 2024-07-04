@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Parking.Infrastructure.Data;
 using Parking.Domain.Interfaces;
+using Parking.Application.Interfaces;
+using Parking.Infrastructure.Business;
 using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -28,6 +30,7 @@ builder.Services.AddScoped<IOwnersRepository, OwnersRepository>();
 builder.Services.AddScoped<IParkingPlacesRepository, ParkingPlacesRepository>();
 builder.Services.AddScoped<IPostsRepository, PostsRepository>();
 builder.Services.AddScoped<IStaffRepository, StaffRepository>();
+builder.Services.AddScoped<IStaffBusiness, StaffBusiness>();
 
 // Register Swagger services
 builder.Services.AddEndpointsApiExplorer();

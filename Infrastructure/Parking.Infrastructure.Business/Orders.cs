@@ -2,7 +2,7 @@
 
 namespace Parking.Infrastructure.Business
 {
-    public class Orders : IOrders
+    public class OrdersBusiness : IOrdersBusiness
     {
     }
 }

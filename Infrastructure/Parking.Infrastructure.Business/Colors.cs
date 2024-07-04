@@ -2,7 +2,7 @@
 
 namespace Parking.Infrastructure.Business
 {
-    public class Colors : IColors
+    public class ColorsBusiness : IColorsBusiness
     {
     }
 }

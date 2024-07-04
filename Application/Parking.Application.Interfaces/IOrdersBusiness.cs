@@ -1,6 +1,6 @@
 ﻿namespace Parking.Application.Interfaces
 {
-    public interface ICars
+    public interface IOrdersBusiness
     {
     }
 }
