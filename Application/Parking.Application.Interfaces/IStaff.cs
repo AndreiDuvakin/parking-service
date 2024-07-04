@@ -1,6 +1,4 @@
-﻿using Parking.Domain.Core;
-
-namespace Parking.Application.Interfaces
+﻿namespace Parking.Application.Interfaces
 {
     public interface IStaff
     {

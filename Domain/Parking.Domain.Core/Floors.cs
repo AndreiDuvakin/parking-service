@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Parking.Domain.Core
 {
+
     public class Floor
     {
         public int Id { get; set; }
@@ -13,5 +14,11 @@ namespace Parking.Domain.Core
         public int FreeCount { get; set; }
 
         public ICollection<ParkingPlace> ParkingPlaces { get; set; }
+
+        public Floor()
+        {
+            Number = string.Empty;
+            ParkingPlaces = new List<ParkingPlace>();
+        }
     }
 }

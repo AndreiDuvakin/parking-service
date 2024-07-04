@@ -24,5 +24,15 @@ namespace Parking.Domain.Core
         public DateTime Birthday { get; set; }
 
         public ICollection<Car> Cars { get; set; }
+
+        public Owner()
+        {
+            FirstName = string.Empty;
+            LastName = string.Empty;
+            Patronymic = string.Empty;
+            Phone = string.Empty;
+            Email = string.Empty;
+            Cars = [];
+        }
     }
 }

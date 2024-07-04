@@ -26,5 +26,14 @@ namespace Parking.Domain.Core
         public Model Model { get; set; }
 
         public ICollection<Order> Orders { get; set; }
+
+        public Car()
+        {
+            Number = string.Empty;
+            Color = new Color();
+            Owner = new Owner();
+            Model = new Model();
+            Orders = [];
+        }
     }
 }

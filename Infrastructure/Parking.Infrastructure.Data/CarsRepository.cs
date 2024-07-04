@@ -1,4 +1,3 @@
-using Microsoft.EntityFrameworkCore;
 using Parking.Domain.Core;
 using Parking.Domain.Interfaces;
 

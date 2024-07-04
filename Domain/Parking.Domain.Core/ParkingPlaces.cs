@@ -21,5 +21,11 @@ namespace Parking.Domain.Core
         public Floor Floor { get; set; }
 
         public ICollection<Order> Orders { get; set; }
+
+        public ParkingPlace()
+        {
+            Floor = new Floor();
+            Orders = [];
+        }
     }
 }
