@@ -17,7 +17,7 @@ function Header() {
         </button>
         <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav mr-auto">
-            <li className="nav-item active"><Link className="nav-link" to="/">Главная</Link></li>
+            <li className="nav-item"><Link className="nav-link" to="/">Главная</Link></li>
             <li className="nav-item"><Link className="nav-link" to="/orders">Заказы</Link></li>
             <li className="nav-item"><Link className="nav-link" to="/clients">Клиенты</Link></li>
             <li className="nav-item"><Link className="nav-link" to="/cars">Авто</Link></li>
