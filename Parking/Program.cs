@@ -39,7 +39,21 @@ builder.Services.AddSwaggerGen(c =>
     c.SwaggerDoc("v1", new OpenApiInfo { Title = "Parking API", Version = "v1" });
 });
 
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowOrigin",
+        builder => builder
+            .WithOrigins("http://localhost:8081") // Разрешаем запросы с этого origin
+            .AllowAnyMethod()
+            .AllowAnyHeader()
+            .AllowCredentials()
+        );
+});
+
 var app = builder.Build();
+
+app.UseCors("AllowOrigin");
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -60,6 +74,7 @@ else
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "Parking API v1");
     });
 }
+
 
 app.UseHttpsRedirection();
 
