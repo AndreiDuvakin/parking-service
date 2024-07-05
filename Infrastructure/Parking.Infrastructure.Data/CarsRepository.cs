@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Parking.Domain.Core;
+using Parking.Domain.DTO;
 using Parking.Domain.Interfaces;
 
 namespace Parking.Infrastructure.Data
@@ -36,15 +37,35 @@ namespace Parking.Infrastructure.Data
             _context.SaveChanges();
         }
 
-        public IEnumerable<Car> GetAll()
+        public IEnumerable<CarDto> GetAll()
         {
-            return _context.Cars
+            var cars = _context.Cars
                 .Include(c => c.Color)
                 .Include(c => c.Owner)
                 .Include(c => c.Model)
-                .ThenInclude(m => m.Mark)
+                    .ThenInclude(m => m.Mark) // Включение связанных данных о марке
                 .Include(c => c.Orders)
+                .Select(car => new CarDto
+                {
+                    Id = car.Id,
+                    Number = car.Number,
+                    ColorId = car.ColorId,
+                    ColorName = car.Color.Name,
+                    OwnerId = car.OwnerId,
+                    OwnerFirstName = car.Owner.FirstName,
+                    OwnerLastName = car.Owner.LastName,
+                    OwnerPhone = car.Owner.Phone,
+                    ModelId = car.ModelId,
+                    ModelName = car.Model.Name,
+                    ModelYear = car.Model.Year,
+                    IsElectric = car.Model.IsElectric,
+                    OrderIds = car.Orders.Select(o => o.Id).ToList(),
+                    MarkName = car.Model.Mark.Name // Заполнение названия марки
+                })
                 .ToList();
+
+            return cars;
         }
+
     }
 }

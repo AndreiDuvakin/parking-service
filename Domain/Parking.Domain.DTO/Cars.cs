@@ -23,7 +23,7 @@ namespace Parking.Domain.DTO
         public bool IsElectric { get; set; } // Добавляем поле для типа модели
 
         public List<int> OrderIds { get; set; } // Поле для хранения идентификаторов заказов
-
+        public string MarkName { get; set; }
         public CarDto()
         {
             OrderIds = new List<int>();

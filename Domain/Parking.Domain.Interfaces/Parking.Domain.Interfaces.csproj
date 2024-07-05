@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Parking.Domain.Core\Parking.Domain.Core.csproj" />
+    <ProjectReference Include="..\Parking.Domain.DTO\Parking.Domain.DTO.csproj" />
   </ItemGroup>
 
 </Project>
