@@ -16,13 +16,15 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Parking.Domain.Interfaces",
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{D7A04DEE-B476-42DC-902A-25A1089C74A3}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Parking.Infrastructure.Data", "Infrastructure\Parking.Infrastructure.Data\Parking.Infrastructure.Data.csproj", "{AF113CA7-7013-4FC3-94F4-9511B261863A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Parking.Infrastructure.Data", "Infrastructure\Parking.Infrastructure.Data\Parking.Infrastructure.Data.csproj", "{AF113CA7-7013-4FC3-94F4-9511B261863A}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{AF27DF57-1555-4FB3-9168-CB8D119DE745}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Parking.Application.Interfaces", "Application\Parking.Application.Interfaces\Parking.Application.Interfaces.csproj", "{13EF59A1-9F5F-4B15-8B63-7BBB41639ABA}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Parking.Application.Interfaces", "Application\Parking.Application.Interfaces\Parking.Application.Interfaces.csproj", "{13EF59A1-9F5F-4B15-8B63-7BBB41639ABA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Parking.Infrastructure.Business", "Infrastructure\Parking.Infrastructure.Business\Parking.Infrastructure.Business.csproj", "{B862C7B4-98BC-4A51-88AC-6CBFABD99448}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Parking.Infrastructure.Business", "Infrastructure\Parking.Infrastructure.Business\Parking.Infrastructure.Business.csproj", "{B862C7B4-98BC-4A51-88AC-6CBFABD99448}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Parking.Domain.DTO", "Domain\Parking.Domain.DTO\Parking.Domain.DTO.csproj", "{FFBF2775-12BD-4D8B-B4A4-1F616792D203}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -54,6 +56,10 @@ Global
 		{B862C7B4-98BC-4A51-88AC-6CBFABD99448}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B862C7B4-98BC-4A51-88AC-6CBFABD99448}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B862C7B4-98BC-4A51-88AC-6CBFABD99448}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FFBF2775-12BD-4D8B-B4A4-1F616792D203}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FFBF2775-12BD-4D8B-B4A4-1F616792D203}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FFBF2775-12BD-4D8B-B4A4-1F616792D203}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FFBF2775-12BD-4D8B-B4A4-1F616792D203}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -64,6 +70,7 @@ Global
 		{AF113CA7-7013-4FC3-94F4-9511B261863A} = {D7A04DEE-B476-42DC-902A-25A1089C74A3}
 		{13EF59A1-9F5F-4B15-8B63-7BBB41639ABA} = {AF27DF57-1555-4FB3-9168-CB8D119DE745}
 		{B862C7B4-98BC-4A51-88AC-6CBFABD99448} = {D7A04DEE-B476-42DC-902A-25A1089C74A3}
+		{FFBF2775-12BD-4D8B-B4A4-1F616792D203} = {94B21F14-4988-4020-904D-2635D27B2D16}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {699663BC-4202-4000-A32F-C9C7FA92A49F}

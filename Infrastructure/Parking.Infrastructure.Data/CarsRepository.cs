@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Parking.Domain.Core;
 using Parking.Domain.Interfaces;
 
@@ -37,7 +38,13 @@ namespace Parking.Infrastructure.Data
 
         public IEnumerable<Car> GetAll()
         {
-            return _context.Cars.ToList();
+            return _context.Cars
+                .Include(c => c.Color)
+                .Include(c => c.Owner)
+                .Include(c => c.Model)
+                .ThenInclude(m => m.Mark)
+                .Include(c => c.Orders)
+                .ToList();
         }
     }
 }
