@@ -3,24 +3,57 @@ import axios from 'axios';
 
 const Cars = () => {
     const [cars, setCars] = useState([]);
+    const [models, setModels] = useState([]);
+    const [marks, setMarks] = useState([]);
+    const [colors, setColors] = useState([]);
     const [newCar, setNewCar] = useState({
         carNumber: '',
-        carBrand: '',
-        carModel: '',
-        carColor: ''
+        carModelId: '',
+        carMarkId: '',
+        carColorId: ''
     });
 
     useEffect(() => {
         fetchCars();
+        fetchModels();
+        fetchMarks();
+        fetchColors();
     }, []);
 
     const fetchCars = async () => {
         try {
             const response = await axios.get('https://localhost:7112/api/Cars');
-            console.log(response.data);
             setCars(response.data);
         } catch (error) {
             console.error('Error fetching cars:', error);
+        }
+    };
+
+    const fetchModels = async () => {
+        try {
+            const response = await axios.get('https://localhost:7112/api/Models');
+            setModels(response.data);
+        } catch (error) {
+            console.error('Error fetching models:', error);
+        }
+    };
+
+    const fetchMarks = async () => {
+        try {
+            const response = await axios.get('https://localhost:7112/api/Marks');
+            setMarks(response.data);
+        } catch (error) {
+            console.error('Error fetching marks:', error);
+        }
+    };
+
+    const fetchColors = async () => {
+        try {
+            const response = await axios.get('https://localhost:7112/api/Colors');
+            console.log(response.data);
+            setColors(response.data);
+        } catch (error) {
+            console.error('Error fetching colors:', error);
         }
     };
 
@@ -36,9 +69,9 @@ const Cars = () => {
             fetchCars();
             setNewCar({
                 carNumber: '',
-                carBrand: '',
-                carModel: '',
-                carColor: ''
+                carModelId: '',
+                carMarkId: '',
+                carColorId: ''
             });
         } catch (error) {
             console.error('Error adding car:', error);
@@ -63,40 +96,49 @@ const Cars = () => {
                     />
                 </div>
                 <div className="form-group">
-                    <label htmlFor="carBrand">Марка авто</label>
-                    <input
-                        type="text"
+                    <label htmlFor="carMarkId">Марка авто</label>
+                    <select
                         className="form-control"
-                        id="carBrand"
-                        name="carBrand"
-                        placeholder="Введите марку авто"
-                        value={newCar.carBrand}
+                        id="carMarkId"
+                        name="carMarkId"
+                        value={newCar.carMarkId}
                         onChange={handleInputChange}
-                    />
+                    >
+                        <option value="">Выберите марку</option>
+                        {marks.map(mark => (
+                            <option key={mark.id} value={mark.id}>{mark.name}</option>
+                        ))}
+                    </select>
                 </div>
                 <div className="form-group">
-                    <label htmlFor="carModel">Модель авто</label>
-                    <input
-                        type="text"
+                    <label htmlFor="carModelId">Модель авто</label>
+                    <select
                         className="form-control"
-                        id="carModel"
-                        name="carModel"
-                        placeholder="Введите модель авто"
-                        value={newCar.carModel}
+                        id="carModelId"
+                        name="carModelId"
+                        value={newCar.carModelId}
                         onChange={handleInputChange}
-                    />
+                    >
+                        <option value="">Выберите модель</option>
+                        {models.map(model => (
+                            <option key={model.id} value={model.id}>{model.name}</option>
+                        ))}
+                    </select>
                 </div>
                 <div className="form-group">
-                    <label htmlFor="carColor">Цвет авто</label>
-                    <input
-                        type="text"
+                    <label htmlFor="carColorId">Цвет авто</label>
+                    <select
                         className="form-control"
-                        id="carColor"
-                        name="carColor"
-                        placeholder="Введите цвет авто"
-                        value={newCar.carColor}
+                        id="carColorId"
+                        name="carColorId"
+                        value={newCar.carColorId}
                         onChange={handleInputChange}
-                    />
+                    >
+                        <option value="">Выберите цвет</option>
+                        {colors.map(color => (
+                            <option key={color.id} value={color.id}>{color.name}</option>
+                        ))}
+                    </select>
                 </div>
                 <button type="submit" className="btn btn-primary">Сохранить</button>
             </form>
