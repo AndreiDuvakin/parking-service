@@ -50,7 +50,6 @@ const Cars = () => {
     const fetchColors = async () => {
         try {
             const response = await axios.get('https://localhost:7112/api/Colors');
-            console.log(response.data);
             setColors(response.data);
         } catch (error) {
             console.error('Error fetching colors:', error);
@@ -60,6 +59,11 @@ const Cars = () => {
     const handleInputChange = (e) => {
         const { name, value } = e.target;
         setNewCar({ ...newCar, [name]: value });
+    };
+
+    const handleMarkChange = (e) => {
+        const { name, value } = e.target;
+        setNewCar({ ...newCar, [name]: value, carModelId: '' }); // Сбросить выбранную модель при смене марки
     };
 
     const handleSubmit = async (e) => {
@@ -77,6 +81,9 @@ const Cars = () => {
             console.error('Error adding car:', error);
         }
     };
+
+    // Фильтрация моделей по выбранной марке
+    const filteredModels = models.filter(model => model.markId === parseInt(newCar.carMarkId));
 
     return (
         <div className="container mt-4">
@@ -102,7 +109,7 @@ const Cars = () => {
                         id="carMarkId"
                         name="carMarkId"
                         value={newCar.carMarkId}
-                        onChange={handleInputChange}
+                        onChange={handleMarkChange}
                     >
                         <option value="">Выберите марку</option>
                         {marks.map(mark => (
@@ -118,9 +125,10 @@ const Cars = () => {
                         name="carModelId"
                         value={newCar.carModelId}
                         onChange={handleInputChange}
+                        disabled={!newCar.carMarkId} // Отключить выбор модели, если не выбрана марка
                     >
                         <option value="">Выберите модель</option>
-                        {models.map(model => (
+                        {filteredModels.map(model => (
                             <option key={model.id} value={model.id}>{model.name}</option>
                         ))}
                     </select>
