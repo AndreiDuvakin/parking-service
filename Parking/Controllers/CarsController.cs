@@ -40,9 +40,6 @@ namespace Parking.Controllers
         [HttpPost]
         public IActionResult CreateCar([FromBody] CarCreateDto carDto)
         {
-
-            Console.WriteLine(carDto.ColorId);
-            Console.WriteLine("1111111111111111111111111111111111111111");
             if (carDto == null)
             {
                 return BadRequest();

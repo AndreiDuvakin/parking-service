@@ -50,14 +50,14 @@ namespace Parking.Controllers
 
         // POST: api/parkingplaces
         [HttpPost]
-        public IActionResult CreateParkingPlace([FromBody] ParkingPlacesCreateDto parkingPlaceDto)
+        public IActionResult CreateParkingPlace([FromBody] ParkingPlacesCreateDto parkingPlaceDto, IParkingPlacesRepository _parkingPlacesRepository)
         {
             if (parkingPlaceDto == null)
             {
                 return BadRequest();
             }
 
-            var parkingPlace = new ParkingPlace
+            ParkingPlace parkingPlace = new ParkingPlace
             {
                 Number = parkingPlaceDto.Number,
                 HasCharging = parkingPlaceDto.HasCharging,
@@ -67,29 +67,13 @@ namespace Parking.Controllers
 
             _parkingPlacesRepository.Add(parkingPlace);
 
-            // Map to DTO for response
-            var createdParkingPlaceDto = new ParkingPlaceGetDto
-            {
-                Id = parkingPlace.Id,
-                Number = parkingPlace.Number,
-                HasCharging = parkingPlace.HasCharging,
-                IsFree = parkingPlace.IsFree,
-                FloorId = parkingPlace.FloorId,
-                FloorNumber = parkingPlace.Floor.Number
-            };
-
-            return CreatedAtAction(nameof(GetParkingPlaceById), new { id = createdParkingPlaceDto.Id }, createdParkingPlaceDto);
+            return CreatedAtAction(nameof(GetParkingPlaceById), new { id = parkingPlace.Id }, parkingPlace);
         }
 
         // PUT: api/parkingplaces/{id}
         [HttpPut("{id}")]
         public IActionResult UpdateParkingPlace(int id, [FromBody] ParkingPlacesUpdateDto parkingPlaceDto)
         {
-            if (parkingPlaceDto == null || parkingPlaceDto.Id != id)
-            {
-                return BadRequest();
-            }
-
             var existingParkingPlace = _parkingPlacesRepository.GetById(id);
             if (existingParkingPlace == null)
             {
