@@ -42,7 +42,9 @@ const Orders = () => {
     const fetchParkingPlaces = async () => {
         try {
             const response = await axios.get('https://localhost:7112/api/ParkingPlaces');
-            setParkingPlaces(response.data);
+            const availableParkingPlaces = response.data.filter(place => place.isFree);
+            availableParkingPlaces.sort((a, b) => a.number - b.number);
+            setParkingPlaces(availableParkingPlaces);
         } catch (error) {
             console.error('Error fetching parking places:', error);
         }
@@ -89,7 +91,7 @@ const Orders = () => {
     const handleEdit = (order) => {
         setNewOrder({
             paitDays: order.paitDays,
-            startDate: order.startDate,
+            startDate: order.startDate.split('T')[0],
             isDelay: order.isDelay,
             carId: order.carId.toString(),
             parkingPlaceId: order.parkingPlaceId.toString()
@@ -120,6 +122,7 @@ const Orders = () => {
                         placeholder="Введите количество оплаченных дней"
                         value={newOrder.paitDays}
                         onChange={handleInputChange}
+                        min={1}
                     />
                 </div>
                 <div className="form-group">
@@ -129,7 +132,7 @@ const Orders = () => {
                         className="form-control"
                         id="startDate"
                         name="startDate"
-                        value={newOrder.startDate.split('T')[0]}
+                        value={newOrder.startDate}
                         onChange={handleInputChange}
                     />
                 </div>
