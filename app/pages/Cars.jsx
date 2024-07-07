@@ -76,7 +76,9 @@ const Cars = () => {
 
     const handleMarkChange = (e) => {
         const { name, value } = e.target;
-        setNewCar({ ...newCar, [name]: value, carModelId: '' });
+        const selectedMark = marks.find(mark => mark.id === parseInt(value));
+        const defaultModelId = selectedMark ? selectedMark.defaultModelId : '';
+        setNewCar({ ...newCar, [name]: value, carModelId: defaultModelId });
     };
 
     const handleSubmit = async (e) => {
@@ -109,7 +111,6 @@ const Cars = () => {
     };
 
     const handleEdit = (car) => {
-        console.log(car);
         setNewCar({
             carNumber: car.number,
             carModelId: car.modelId,
