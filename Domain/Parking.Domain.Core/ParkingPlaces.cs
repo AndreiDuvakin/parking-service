@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 
 namespace Parking.Domain.Core
@@ -18,8 +19,10 @@ namespace Parking.Domain.Core
 
         public int FloorId { get; set; }
 
+        [JsonIgnore]
         public Floor Floor { get; set; }
 
+        [JsonIgnore]
         public ICollection<Order> Orders { get; set; }
 
         public ParkingPlace()

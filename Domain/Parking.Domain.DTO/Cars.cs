@@ -1,6 +1,6 @@
 namespace Parking.Domain.DTO
 {
-    public class CarDto
+    public class CarGetDto
     {
         public int Id { get; set; }
 
@@ -24,9 +24,19 @@ namespace Parking.Domain.DTO
 
         public List<int> OrderIds { get; set; } // Поле для хранения идентификаторов заказов
         public string MarkName { get; set; }
-        public CarDto()
+        public CarGetDto()
         {
             OrderIds = new List<int>();
         }
     }
+    public class SimpleCarDto
+    {
+        public string Number { get; set; }
+        public int ColorId { get; set; }
+        public int OwnerId { get; set; }
+        public int ModelId { get; set; }
+    }
+    public class CarCreateDto : SimpleCarDto;
+    public class UpdateCarDto : SimpleCarDto;
+
 }

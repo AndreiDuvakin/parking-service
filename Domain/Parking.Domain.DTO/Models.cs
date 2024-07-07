@@ -1,6 +1,3 @@
-using System.ComponentModel.DataAnnotations;
-
-
 namespace Parking.Domain.DTO
 {
     public class ModelDto
@@ -10,6 +7,8 @@ namespace Parking.Domain.DTO
         public int Year { get; set; }
         public bool IsElectric { get; set; }
         public int MarkId { get; set; }
+
+        public string MarkName { get; set; }
         public List<int> CarIds { get; set; }
 
         public ModelDto()

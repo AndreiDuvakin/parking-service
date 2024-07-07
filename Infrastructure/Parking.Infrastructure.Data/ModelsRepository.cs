@@ -1,5 +1,7 @@
 using Parking.Domain.Core;
 using Parking.Domain.Interfaces;
+using Parking.Domain.DTO;
+using Microsoft.EntityFrameworkCore;
 
 namespace Parking.Infrastructure.Data
 {
@@ -35,9 +37,18 @@ namespace Parking.Infrastructure.Data
             _context.SaveChanges();
         }
 
-        public IEnumerable<Model> GetAll()
+        public IEnumerable<ModelDto> GetAll()
         {
-            return _context.Models.ToList();
+            return _context.Models
+                .Include(m => m.Mark)
+                .Select(model => new ModelDto
+                {
+                    Id = model.Id,
+                    Name = model.Name,
+                    Year = model.Year,
+                    MarkId = model.MarkId,
+                    MarkName = model.Mark.Name,
+                });
         }
     }
 }

@@ -37,7 +37,7 @@ namespace Parking.Infrastructure.Data
             _context.SaveChanges();
         }
 
-        public IEnumerable<CarDto> GetAll()
+        public IEnumerable<CarGetDto> GetAll()
         {
             var cars = _context.Cars
                 .Include(c => c.Color)
@@ -45,7 +45,7 @@ namespace Parking.Infrastructure.Data
                 .Include(c => c.Model)
                     .ThenInclude(m => m.Mark) // ¬ключение св€занных данных о марке
                 .Include(c => c.Orders)
-                .Select(car => new CarDto
+                .Select(car => new CarGetDto
                 {
                     Id = car.Id,
                     Number = car.Number,

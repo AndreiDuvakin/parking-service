@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Parking.Domain.Core;
+using Parking.Domain.DTO;
 using Parking.Domain.Interfaces;
 
 namespace Parking.Controllers
@@ -19,7 +20,18 @@ namespace Parking.Controllers
         [HttpGet]
         public IActionResult GetAllParkingPlaces()
         {
-            var parkingPlaces = _parkingPlacesRepository.GetAll();
+            var parkingPlaces = _parkingPlacesRepository.GetAll()
+                .Select(pp => new ParkingPlaceGetDto
+                {
+                    Id = pp.Id,
+                    Number = pp.Number,
+                    HasCharging = pp.HasCharging,
+                    IsFree = pp.IsFree,
+                    FloorId = pp.FloorId,
+                    FloorNumber = pp.Floor.Number 
+                })
+                .ToList();
+
             return Ok(parkingPlaces);
         }
 
@@ -32,27 +44,58 @@ namespace Parking.Controllers
             {
                 return NotFound();
             }
-            return Ok(parkingPlace);
+
+            var parkingPlaceDto = new ParkingPlaceGetDto
+            {
+                Id = parkingPlace.Id,
+                Number = parkingPlace.Number,
+                HasCharging = parkingPlace.HasCharging,
+                IsFree = parkingPlace.IsFree,
+                FloorId = parkingPlace.FloorId,
+                FloorNumber = parkingPlace.Floor.Number 
+            };
+
+            return Ok(parkingPlaceDto);
         }
 
         // POST: api/parkingplaces
         [HttpPost]
-        public IActionResult CreateParkingPlace([FromBody] ParkingPlace parkingPlace)
+        public IActionResult CreateParkingPlace([FromBody] ParkingPlacesCreateDto parkingPlaceDto)
         {
-            if (parkingPlace == null)
+            if (parkingPlaceDto == null)
             {
                 return BadRequest();
             }
 
+            var parkingPlace = new ParkingPlace
+            {
+                Number = parkingPlaceDto.Number,
+                HasCharging = parkingPlaceDto.HasCharging,
+                IsFree = parkingPlaceDto.IsFree,
+                FloorId = parkingPlaceDto.FloorId
+            };
+
             _parkingPlacesRepository.Add(parkingPlace);
-            return CreatedAtAction(nameof(GetParkingPlaceById), new { id = parkingPlace.Id }, parkingPlace);
+
+            // Map to DTO for response
+            var createdParkingPlaceDto = new ParkingPlaceGetDto
+            {
+                Id = parkingPlace.Id,
+                Number = parkingPlace.Number,
+                HasCharging = parkingPlace.HasCharging,
+                IsFree = parkingPlace.IsFree,
+                FloorId = parkingPlace.FloorId,
+                FloorNumber = parkingPlace.Floor.Number
+            };
+
+            return CreatedAtAction(nameof(GetParkingPlaceById), new { id = createdParkingPlaceDto.Id }, createdParkingPlaceDto);
         }
 
         // PUT: api/parkingplaces/{id}
         [HttpPut("{id}")]
-        public IActionResult UpdateParkingPlace(int id, [FromBody] ParkingPlace parkingPlace)
+        public IActionResult UpdateParkingPlace(int id, [FromBody] ParkingPlacesUpdateDto parkingPlaceDto)
         {
-            if (parkingPlace == null || parkingPlace.Id != id)
+            if (parkingPlaceDto == null || parkingPlaceDto.Id != id)
             {
                 return BadRequest();
             }
@@ -63,14 +106,15 @@ namespace Parking.Controllers
                 return NotFound();
             }
 
-            existingParkingPlace.Number = parkingPlace.Number;
-            existingParkingPlace.HasCharging = parkingPlace.HasCharging;
-            existingParkingPlace.IsFree = parkingPlace.IsFree;
-            existingParkingPlace.FloorId = parkingPlace.FloorId; // assuming FloorId can be updated
+            existingParkingPlace.Number = parkingPlaceDto.Number;
+            existingParkingPlace.HasCharging = parkingPlaceDto.HasCharging;
+            existingParkingPlace.IsFree = parkingPlaceDto.IsFree;
+            existingParkingPlace.FloorId = parkingPlaceDto.FloorId;
 
             _parkingPlacesRepository.Update(existingParkingPlace);
             return NoContent();
         }
+
 
         // DELETE: api/parkingplaces/{id}
         [HttpDelete("{id}")]

@@ -1,4 +1,5 @@
 using Parking.Domain.Core;
+using Parking.Domain.DTO;
 
 namespace Parking.Domain.Interfaces
 {
@@ -8,6 +9,6 @@ namespace Parking.Domain.Interfaces
         void Add(Model model);
         void Update(Model model);
         void Delete(Model model);
-        IEnumerable<Model> GetAll();
+        IEnumerable<ModelDto> GetAll();
     }
 }

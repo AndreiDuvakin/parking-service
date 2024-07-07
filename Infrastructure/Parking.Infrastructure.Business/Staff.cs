@@ -1,7 +1,6 @@
 ﻿using Parking.Application.Interfaces;
 using Parking.Domain.Core;
 using Parking.Infrastructure.Data;
-using System.Linq;
 
 namespace Parking.Infrastructure.Business
 {

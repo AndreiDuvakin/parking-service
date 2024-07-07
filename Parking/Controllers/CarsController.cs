@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Parking.Domain.Core;
+using Parking.Domain.DTO;
 using Parking.Domain.Interfaces;
 
 namespace Parking.Controllers
@@ -37,22 +38,31 @@ namespace Parking.Controllers
 
         // POST: api/cars
         [HttpPost]
-        public IActionResult CreateCar([FromBody] Car car)
+        public IActionResult CreateCar([FromBody] CarCreateDto carDto)
         {
-            if (car == null)
+            if (carDto == null)
             {
                 return BadRequest();
             }
+
+            var car = new Car
+            {
+                Number = carDto.Number,
+                ColorId = carDto.ColorId,
+                OwnerId = carDto.OwnerId,
+                ModelId = carDto.ModelId
+            };
 
             _carsRepository.Add(car);
             return CreatedAtAction(nameof(GetCarById), new { id = car.Id }, car);
         }
 
+
         // PUT: api/cars/{id}
         [HttpPut("{id}")]
-        public IActionResult UpdateCar(int id, [FromBody] Car car)
+        public IActionResult UpdateCar(int id, [FromBody] UpdateCarDto carDto)
         {
-            if (car == null || car.Id != id)
+            if (carDto == null)
             {
                 return BadRequest();
             }
@@ -63,14 +73,15 @@ namespace Parking.Controllers
                 return NotFound();
             }
 
-            existingCar.Number = car.Number;
-            existingCar.ColorId = car.ColorId;
-            existingCar.OwnerId = car.OwnerId;
-            existingCar.ModelId = car.ModelId;
+            existingCar.Number = carDto.Number;
+            existingCar.ColorId = carDto.ColorId;
+            existingCar.OwnerId = carDto.OwnerId;
+            existingCar.ModelId = carDto.ModelId;
 
             _carsRepository.Update(existingCar);
             return NoContent();
         }
+
 
         // DELETE: api/cars/{id}
         [HttpDelete("{id}")]
@@ -86,6 +97,4 @@ namespace Parking.Controllers
             return NoContent();
         }
     }
-
-
 }

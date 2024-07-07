@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 
 namespace Parking.Domain.Core
@@ -13,6 +14,7 @@ namespace Parking.Domain.Core
 
         public int FreeCount { get; set; }
 
+        [JsonIgnore]
         public ICollection<ParkingPlace> ParkingPlaces { get; set; }
 
         public Floor()
