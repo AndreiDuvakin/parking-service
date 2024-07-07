@@ -19,7 +19,7 @@ function Header() {
           <ul className="navbar-nav mr-auto">
             <li className="nav-item"><Link className="nav-link" to="/">Главная</Link></li>
             <li className="nav-item"><Link className="nav-link" to="/orders">Заказы</Link></li>
-            <li className="nav-item"><Link className="nav-link" to="/clients">Клиенты</Link></li>
+            <li className="nav-item"><Link className="nav-link" to="/owners">Клиенты</Link></li>
             <li className="nav-item"><Link className="nav-link" to="/cars">Авто</Link></li>
             <li className="nav-item"><Link className="nav-link" to="/parkings">Парковки</Link></li>
           </ul>

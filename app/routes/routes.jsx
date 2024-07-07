@@ -7,8 +7,8 @@ import Orders from '../pages/Orders.jsx';
 import Cars from '../pages/Cars.jsx';
 import Login from '../pages/Login.jsx';
 import Parkings from '../pages/Parkings.jsx';
-import Clients from '../pages/Clients.jsx';
 import React from 'react';
+import Owners from '../pages/Owners.jsx';
 
 const RoutesComponent = () => (
     <Routes>
@@ -18,7 +18,7 @@ const RoutesComponent = () => (
             <Route path="/orders" element={<Orders />} />
             <Route path="/cars" element={<Cars />} />
             <Route path="/parkings" element={<Parkings />} />
-            <Route path="/clients" element={<Clients />} />
+            <Route path="/owners" element={<Owners />} />
         </Route>
     </Routes>
 );
