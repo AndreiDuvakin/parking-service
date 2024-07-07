@@ -36,17 +36,5 @@ namespace Parking.Domain.Core
 
         public ICollection<Order> Orders { get; set; }
 
-        public Staff()
-        {
-            FirstName = string.Empty;
-            LastName = string.Empty;
-            Patronymic = string.Empty;
-            Phone = string.Empty;
-            Email = string.Empty;
-            Login = string.Empty;
-            Password = string.Empty;
-            Post = new Post();
-            Orders = [];
-        }
     }
 }

@@ -23,11 +23,5 @@ namespace Parking.Domain.Core
 
         public ICollection<Car> Cars { get; set; }
 
-        public Model()
-        {
-            Name = string.Empty;
-            Mark = new Mark();
-            Cars = [];
-        }
     }
 }

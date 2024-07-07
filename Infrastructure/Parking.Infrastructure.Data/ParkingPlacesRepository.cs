@@ -1,4 +1,6 @@
+using Microsoft.EntityFrameworkCore;
 using Parking.Domain.Core;
+using Parking.Domain.DTO;
 using Parking.Domain.Interfaces;
 
 namespace Parking.Infrastructure.Data
@@ -35,9 +37,20 @@ namespace Parking.Infrastructure.Data
             _context.SaveChanges();
         }
 
-        public IEnumerable<ParkingPlace> GetAll()
+        public IEnumerable<ParkingPlaceGetDto> GetAll()
         {
-            return _context.ParkingPlaces.ToList();
+            return _context.ParkingPlaces
+                .Include(p  => p.Floor)
+                .Select(pp => new ParkingPlaceGetDto
+                {
+                    Id = pp.Id,
+                    Number = pp.Number,
+                    HasCharging = pp.HasCharging,
+                    IsFree = pp.IsFree,
+                    FloorId = pp.FloorId,
+                    FloorNumber = pp.Floor.Number
+                })
+                .ToList();
         }
     }
 }

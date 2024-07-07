@@ -25,10 +25,5 @@ namespace Parking.Domain.Core
         [JsonIgnore]
         public ICollection<Order> Orders { get; set; }
 
-        public ParkingPlace()
-        {
-            Floor = new Floor();
-            Orders = [];
-        }
     }
 }

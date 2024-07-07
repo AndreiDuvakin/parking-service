@@ -12,10 +12,5 @@ namespace Parking.Domain.Core
 
         public ICollection<Model> Models { get; set; }
 
-        public Mark()
-        {
-            Name = string.Empty;
-            Models = [];
-        }
     }
 }

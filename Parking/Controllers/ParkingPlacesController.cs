@@ -20,17 +20,7 @@ namespace Parking.Controllers
         [HttpGet]
         public IActionResult GetAllParkingPlaces()
         {
-            var parkingPlaces = _parkingPlacesRepository.GetAll()
-                .Select(pp => new ParkingPlaceGetDto
-                {
-                    Id = pp.Id,
-                    Number = pp.Number,
-                    HasCharging = pp.HasCharging,
-                    IsFree = pp.IsFree,
-                    FloorId = pp.FloorId,
-                    FloorNumber = pp.Floor.Number 
-                })
-                .ToList();
+            var parkingPlaces = _parkingPlacesRepository.GetAll();
 
             return Ok(parkingPlaces);
         }

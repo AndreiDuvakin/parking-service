@@ -12,10 +12,5 @@ namespace Parking.Domain.Core
 
         public ICollection<Staff> Staff { get; set; }
 
-        public Post()
-        {
-            Name = string.Empty;
-            Staff = [];
-        }
     }
 }

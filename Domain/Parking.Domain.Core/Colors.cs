@@ -14,11 +14,5 @@ namespace Parking.Domain.Core
 
         public ICollection<Car> Cars { get; set; }
 
-        public Color()
-        {
-            Name = string.Empty;
-            HEX = string.Empty;
-            Cars = [];
-        }
     }
 }

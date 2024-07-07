@@ -34,11 +34,5 @@ namespace Parking.Domain.Core
 
         public ParkingPlace ParkingPlace { get; set; }
 
-        public Order()
-        {
-            Car = new Car();
-            Staff = new Staff();
-            ParkingPlace = new ParkingPlace();
-        }
     }
 }

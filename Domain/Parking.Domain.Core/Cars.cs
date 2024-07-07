@@ -32,13 +32,5 @@ namespace Parking.Domain.Core
         [JsonIgnore]
         public ICollection<Order> Orders { get; set; }
 
-        public Car()
-        {
-            Number = string.Empty;
-            Color = new Color();
-            Owner = new Owner();
-            Model = new Model();
-            Orders = [];
-        }
     }
 }
