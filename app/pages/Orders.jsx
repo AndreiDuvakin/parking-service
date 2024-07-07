@@ -11,6 +11,7 @@ const Orders = () => {
         startDate: '',
         isDelay: false,
         carId: '',
+        isElectricCar: false,
         parkingPlaceId: ''
     });
     const [editingOrderId, setEditingOrderId] = useState(null);
@@ -53,7 +54,14 @@ const Orders = () => {
     const handleInputChange = (e) => {
         const { name, value, type, checked } = e.target;
         const inputValue = type === 'checkbox' ? checked : value;
-        setNewOrder({ ...newOrder, [name]: inputValue });
+
+        if (name === 'carId') {
+            const selectedCar = cars.find(car => car.id === parseInt(value));
+            const isElectricCar = selectedCar ? selectedCar.isElectric : false;
+            setNewOrder({ ...newOrder, [name]: value, isElectricCar, parkingPlaceId: '' });
+        } else {
+            setNewOrder({ ...newOrder, [name]: inputValue });
+        }
     };
 
     const handleSubmit = async (e) => {
@@ -80,6 +88,7 @@ const Orders = () => {
                 startDate: '',
                 isDelay: false,
                 carId: '',
+                isElectricCar: false,
                 parkingPlaceId: ''
             });
             setEditingOrderId(null);
@@ -89,11 +98,13 @@ const Orders = () => {
     };
 
     const handleEdit = (order) => {
+        const selectedCar = cars.find(car => car.id === order.carId);
         setNewOrder({
             paitDays: order.paitDays,
             startDate: order.startDate.split('T')[0],
             isDelay: order.isDelay,
             carId: order.carId.toString(),
+            isElectricCar: selectedCar ? selectedCar.isElectric : false,
             parkingPlaceId: order.parkingPlaceId.toString()
         });
         setEditingOrderId(order.id);
@@ -170,11 +181,15 @@ const Orders = () => {
                         name="parkingPlaceId"
                         value={newOrder.parkingPlaceId}
                         onChange={handleInputChange}
+                        disabled={!newOrder.carId}
                     >
                         <option value="">Выберите место для парковки</option>
-                        {parkingPlaces.map(place => (
-                            <option key={place.id} value={place.id}>{place.number}</option>
-                        ))}
+                        {parkingPlaces
+                            .filter(place => !newOrder.isElectricCar || place.hasCharging)
+                            .map(place => (
+                                <option key={place.id} value={place.id}>{place.number}</option>
+                            ))
+                        }
                     </select>
                 </div>
                 <button type="submit" className="btn btn-primary">
