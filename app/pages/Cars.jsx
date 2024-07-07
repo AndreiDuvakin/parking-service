@@ -11,8 +11,10 @@ const Cars = () => {
         carNumber: '',
         carModelId: '',
         carMarkId: '',
-        carColorId: ''
+        carColorId: '',
+        carOwnerId: ''
     });
+    const [editingCarId, setEditingCarId] = useState(null);
 
     useEffect(() => {
         fetchCars();
@@ -34,7 +36,6 @@ const Cars = () => {
     const fetchModels = async () => {
         try {
             const response = await axios.get('https://localhost:7112/api/Models');
-            console.log(response.data);
             setModels(response.data);
         } catch (error) {
             console.error('Error fetching models:', error);
@@ -88,7 +89,11 @@ const Cars = () => {
         };
 
         try {
-            await axios.post('https://localhost:7112/api/Cars', carDto);
+            if (editingCarId) {
+                await axios.put(`https://localhost:7112/api/Cars/${editingCarId}`, carDto);
+            } else {
+                await axios.post('https://localhost:7112/api/Cars', carDto);
+            }
             fetchCars();
             setNewCar({
                 carNumber: '',
@@ -97,8 +102,29 @@ const Cars = () => {
                 carColorId: '',
                 carOwnerId: ''
             });
+            setEditingCarId(null);
         } catch (error) {
-            console.error('Error adding car:', error);
+            console.error('Error adding or updating car:', error);
+        }
+    };
+
+    const handleEdit = (car) => {
+        setNewCar({
+            carNumber: car.number,
+            carModelId: car.modelId.toString(),
+            carMarkId: car.markId.toString(),
+            carColorId: car.colorId.toString(),
+            carOwnerId: car.ownerId.toString()
+        });
+        setEditingCarId(car.id);
+    };
+
+    const handleDelete = async (carId) => {
+        try {
+            await axios.delete(`https://localhost:7112/api/Cars/${carId}`);
+            fetchCars();
+        } catch (error) {
+            console.error('Error deleting car:', error);
         }
     };
 
@@ -182,7 +208,9 @@ const Cars = () => {
                         ))}
                     </select>
                 </div>
-                <button type="submit" className="btn btn-primary">Сохранить</button>
+                <button type="submit" className="btn btn-primary">
+                    {editingCarId ? 'Обновить' : 'Сохранить'}
+                </button>
             </form>
             <h3 className="mt-5">Список автомобилей</h3>
             <table className="table table-bordered">
@@ -193,6 +221,7 @@ const Cars = () => {
                         <th>Модель авто</th>
                         <th>Цвет авто</th>
                         <th>Владелец авто</th>
+                        <th>Действия</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -203,6 +232,20 @@ const Cars = () => {
                             <td>{car.modelName}</td>
                             <td>{car.colorName}</td>
                             <td>{car.ownerFirstName} {car.ownerLastName}</td>
+                            <td>
+                                <button
+                                    className="btn btn-warning mr-2"
+                                    onClick={() => handleEdit(car)}
+                                >
+                                    Изменить
+                                </button>
+                                <button
+                                    className="btn btn-danger"
+                                    onClick={() => handleDelete(car.id)}
+                                >
+                                    Удалить
+                                </button>
+                            </td>
                         </tr>
                     ))}
                 </tbody>
