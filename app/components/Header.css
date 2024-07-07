@@ -1,0 +1,29 @@
+/* Header.css */
+.logo-text {
+    height: 20px;
+}
+
+.rotating-logo {
+    height: 70px;
+    animation: rotate 5s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.navbar-nav {
+    margin-left: 20px;
+    /* Отступ для навигационных кнопок */
+}
+
+.nav-link {
+    text-align: center;
+    /* Выравнивание по центру */
+}
