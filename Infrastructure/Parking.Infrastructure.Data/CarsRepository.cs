@@ -60,7 +60,7 @@ namespace Parking.Infrastructure.Data
                     ModelYear = car.Model.Year,
                     IsElectric = car.Model.IsElectric,
                     OrderIds = car.Orders.Select(o => o.Id).ToList(),
-                    MarkName = car.Model.Mark.Name // Заполнение названия марки
+                    MarkName = car.Model.Mark.Name
                 })
                 .ToList();
 
