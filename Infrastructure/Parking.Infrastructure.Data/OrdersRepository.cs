@@ -1,5 +1,8 @@
+using Microsoft.EntityFrameworkCore;
 using Parking.Domain.Core;
+using Parking.Domain.DTO;
 using Parking.Domain.Interfaces;
+using System.Diagnostics;
 
 namespace Parking.Infrastructure.Data
 {
@@ -35,9 +38,33 @@ namespace Parking.Infrastructure.Data
             _context.SaveChanges();
         }
 
-        public IEnumerable<Order> GetAll()
+        public IEnumerable<OrderGetDto> GetAll()
         {
-            return _context.Orders.ToList();
+            return _context.Orders
+                .Include(o => o.Car)
+                    .ThenInclude(c => c.Model)
+                        .ThenInclude(m => m.Mark)
+                .Include(o => o.ParkingPlace)
+                .Include(o => o.Staff)
+                .Select(order => new OrderGetDto
+                {
+                    Id = order.Id,
+                    PaitDays = order.PaitDays,
+                    StartDate = order.StartDate,
+                    IsDelay = order.IsDelay,
+                    Price = order.Price,
+                    CarId = order.CarId,
+                    CarNumber = order.Car.Number,
+                    CarModel = order.Car.Model.Name,
+                    CarMark = order.Car.Model.Mark.Name,
+                    StaffId = order.Staff.Id,
+                    StaffFirstName = order.Staff.FirstName,
+                    StaffLastName = order.Staff.LastName,
+                    ParkingPlaceId = order.ParkingPlaceId,
+                    ParkingPlaceNumber = order.ParkingPlace.Number
+                }
+                )
+                .ToList();
         }
     }
 }
