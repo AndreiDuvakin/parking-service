@@ -109,12 +109,13 @@ const Cars = () => {
     };
 
     const handleEdit = (car) => {
+        console.log(car);
         setNewCar({
             carNumber: car.number,
-            carModelId: car.modelId.toString(),
-            carMarkId: car.markId.toString(),
-            carColorId: car.colorId.toString(),
-            carOwnerId: car.ownerId.toString()
+            carModelId: car.modelId,
+            carMarkId: car.markId,
+            carColorId: car.colorId,
+            carOwnerId: car.ownerId
         });
         setEditingCarId(car.id);
     };
