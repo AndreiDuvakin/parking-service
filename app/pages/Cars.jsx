@@ -6,6 +6,7 @@ const Cars = () => {
     const [models, setModels] = useState([]);
     const [marks, setMarks] = useState([]);
     const [colors, setColors] = useState([]);
+    const [owners, setOwners] = useState([]);
     const [newCar, setNewCar] = useState({
         carNumber: '',
         carModelId: '',
@@ -18,6 +19,7 @@ const Cars = () => {
         fetchModels();
         fetchMarks();
         fetchColors();
+        fetchOwners();
     }, []);
 
     const fetchCars = async () => {
@@ -32,6 +34,7 @@ const Cars = () => {
     const fetchModels = async () => {
         try {
             const response = await axios.get('https://localhost:7112/api/Models');
+            console.log(response.data);
             setModels(response.data);
         } catch (error) {
             console.error('Error fetching models:', error);
@@ -56,6 +59,15 @@ const Cars = () => {
         }
     };
 
+    const fetchOwners = async () => {
+        try {
+            const response = await axios.get('https://localhost:7112/api/Owners');
+            setOwners(response.data);
+        } catch (error) {
+            console.error('Error fetching owners:', error);
+        }
+    };
+
     const handleInputChange = (e) => {
         const { name, value } = e.target;
         setNewCar({ ...newCar, [name]: value });
@@ -63,26 +75,33 @@ const Cars = () => {
 
     const handleMarkChange = (e) => {
         const { name, value } = e.target;
-        setNewCar({ ...newCar, [name]: value, carModelId: '' }); // Сбросить выбранную модель при смене марки
+        setNewCar({ ...newCar, [name]: value, carModelId: '' });
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        const carDto = {
+            number: newCar.carNumber,
+            colorId: parseInt(newCar.carColorId),
+            ownerId: parseInt(newCar.carOwnerId),
+            modelId: parseInt(newCar.carModelId)
+        };
+
         try {
-            await axios.post('https://localhost:7112/api/Cars', newCar);
+            await axios.post('https://localhost:7112/api/Cars', carDto);
             fetchCars();
             setNewCar({
                 carNumber: '',
                 carModelId: '',
                 carMarkId: '',
-                carColorId: ''
+                carColorId: '',
+                carOwnerId: ''
             });
         } catch (error) {
             console.error('Error adding car:', error);
         }
     };
 
-    // Фильтрация моделей по выбранной марке
     const filteredModels = models.filter(model => model.markId === parseInt(newCar.carMarkId));
 
     return (
@@ -125,7 +144,7 @@ const Cars = () => {
                         name="carModelId"
                         value={newCar.carModelId}
                         onChange={handleInputChange}
-                        disabled={!newCar.carMarkId} // Отключить выбор модели, если не выбрана марка
+                        disabled={!newCar.carMarkId}
                     >
                         <option value="">Выберите модель</option>
                         {filteredModels.map(model => (
@@ -148,6 +167,21 @@ const Cars = () => {
                         ))}
                     </select>
                 </div>
+                <div className="form-group">
+                    <label htmlFor="carOwnerId">Владелец авто</label>
+                    <select
+                        className="form-control"
+                        id="carOwnerId"
+                        name="carOwnerId"
+                        value={newCar.carOwnerId}
+                        onChange={handleInputChange}
+                    >
+                        <option value="">Выберите владельца</option>
+                        {owners.map(owner => (
+                            <option key={owner.id} value={owner.id}>{owner.firstName} {owner.lastName}</option>
+                        ))}
+                    </select>
+                </div>
                 <button type="submit" className="btn btn-primary">Сохранить</button>
             </form>
             <h3 className="mt-5">Список автомобилей</h3>
@@ -158,6 +192,7 @@ const Cars = () => {
                         <th>Марка авто</th>
                         <th>Модель авто</th>
                         <th>Цвет авто</th>
+                        <th>Владелец авто</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -167,6 +202,7 @@ const Cars = () => {
                             <td>{car.markName}</td>
                             <td>{car.modelName}</td>
                             <td>{car.colorName}</td>
+                            <td>{car.ownerFirstName} {car.ownerLastName}</td>
                         </tr>
                     ))}
                 </tbody>
