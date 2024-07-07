@@ -17,13 +17,12 @@ function Header() {
         </button>
         <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav mr-auto">
-            <li className="nav-item"><Link className="nav-link" to="/">Главная</Link></li>
             <li className="nav-item"><Link className="nav-link" to="/orders">Заказы</Link></li>
             <li className="nav-item"><Link className="nav-link" to="/owners">Клиенты</Link></li>
             <li className="nav-item"><Link className="nav-link" to="/cars">Авто</Link></li>
             <li className="nav-item"><Link className="nav-link" to="/parkings">Парковки</Link></li>
           </ul>
-          <div className="d-flex align-items-center ml-auto"> {/* ml-auto для выравнивания вправо */}
+          <div className="d-flex align-items-center ml-auto">
             {isAuthenticated ? (
               <div className="nav-item d-flex align-items-center">
                 <span className="nav-link">{user?.login}</span>
