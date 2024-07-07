@@ -5,6 +5,11 @@ using Parking.Application.Interfaces;
 using Parking.Infrastructure.Business;
 using Microsoft.OpenApi.Models;
 
+using Quartz;
+using Quartz.Impl;
+using Quartz.Spi;
+using Parking.Jobs;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -31,6 +36,27 @@ builder.Services.AddScoped<IParkingPlacesRepository, ParkingPlacesRepository>();
 builder.Services.AddScoped<IPostsRepository, PostsRepository>();
 builder.Services.AddScoped<IStaffRepository, StaffRepository>();
 builder.Services.AddScoped<IStaffBusiness, StaffBusiness>();
+
+builder.Services.AddQuartz(q =>
+{
+    q.UseMicrosoftDependencyInjectionJobFactory();
+
+    // Создаем задание
+    var jobKey = new JobKey("UpdateServiceTableJob");
+    q.AddJob<UpdateServiceTableJob>(opts => opts.WithIdentity(jobKey));
+
+    // Создаем триггер, который будет срабатывать два раза в день
+    q.AddTrigger(opts => opts
+        .ForJob(jobKey)
+        .WithIdentity("UpdateServiceTableJob-trigger")
+        .WithDailyTimeIntervalSchedule(x => x
+            .WithIntervalInHours(12)
+            .OnEveryDay()
+            .StartingDailyAt(TimeOfDay.HourAndMinuteOfDay(0, 0))));
+});
+
+builder.Services.AddQuartzHostedService(q => q.WaitForJobsToComplete = true);
+
 
 // Register Swagger services
 builder.Services.AddEndpointsApiExplorer();
