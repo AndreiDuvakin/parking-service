@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Parking.Domain.Core;
 using Parking.Domain.Interfaces;
+using Parking.Domain.DTO;
 
 namespace Parking.Controllers
 {
@@ -37,22 +38,34 @@ namespace Parking.Controllers
 
         // POST: api/owners
         [HttpPost]
-        public IActionResult CreateOwner([FromBody] Owner owner)
+        public IActionResult CreateOwner([FromBody] OwnerCreateDto ownerDto)
         {
-            if (owner == null)
+            if (ownerDto == null)
             {
                 return BadRequest();
             }
 
-            _ownersRepository.Add(owner);
-            return CreatedAtAction(nameof(GetOwnerById), new { id = owner.Id }, owner);
+            DateTime birthdayUtc = ownerDto.Birthday.ToUniversalTime();
+
+            Owner newOwner = new Owner
+            {
+                FirstName = ownerDto.FirstName,
+                LastName = ownerDto.LastName,
+                Patronymic = ownerDto.Patronymic,
+                Phone = ownerDto.Phone,
+                Email = ownerDto.Email,
+                Birthday = birthdayUtc
+            };
+
+            _ownersRepository.Add(newOwner);
+            return CreatedAtAction(nameof(GetOwnerById), new { id = newOwner.Id }, newOwner);
         }
 
         // PUT: api/owners/{id}
         [HttpPut("{id}")]
-        public IActionResult UpdateOwner(int id, [FromBody] Owner owner)
+        public IActionResult UpdateOwner(int id, [FromBody] OwnerUpdateDto ownerDto)
         {
-            if (owner == null || owner.Id != id)
+            if (ownerDto == null)
             {
                 return BadRequest();
             }
@@ -63,12 +76,14 @@ namespace Parking.Controllers
                 return NotFound();
             }
 
-            existingOwner.FirstName = owner.FirstName;
-            existingOwner.LastName = owner.LastName;
-            existingOwner.Patronymic = owner.Patronymic;
-            existingOwner.Phone = owner.Phone;
-            existingOwner.Email = owner.Email;
-            existingOwner.Birthday = owner.Birthday;
+            DateTime birthdayUtc = ownerDto.Birthday.ToUniversalTime();
+
+            existingOwner.FirstName = ownerDto.FirstName;
+            existingOwner.LastName = ownerDto.LastName;
+            existingOwner.Patronymic = ownerDto.Patronymic;
+            existingOwner.Phone = ownerDto.Phone;
+            existingOwner.Email = ownerDto.Email;
+            existingOwner.Birthday = birthdayUtc;
 
             _ownersRepository.Update(existingOwner);
             return NoContent();
