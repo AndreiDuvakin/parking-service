@@ -24,6 +24,9 @@
 
 .nav-link {
     text-align: center;
+    width: 6rem !important;
+    margin: 0.1rem;
+    border-radius: 0.5rem !important;
 }
 
 .nav-link.active {

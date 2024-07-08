@@ -80,7 +80,8 @@ const Parkings = () => {
             number: parkingPlace.number,
             hasCharging: parkingPlace.hasCharging,
             isFree: parkingPlace.isFree,
-            floorId: parkingPlace.floorId.toString()
+            floorId: parkingPlace.floorId.toString(),
+            floorNumber: parkingPlace.floorNumber
         });
         setEditingParkingPlaceId(parkingPlace.id);
     };
@@ -98,7 +99,7 @@ const Parkings = () => {
         setNewParkingPlace({
             ...newParkingPlace,
             floorId: selectedItem.id,
-            floorNumber: selectedItem.number  // Добавляем название этажа для отображения
+            floorNumber: selectedItem.number
         });
         setShowDialog(false);
     };
@@ -150,7 +151,7 @@ const Parkings = () => {
                             id="floorId"
                             name="floorId"
                             placeholder="Выберите этаж"
-                            value={newParkingPlace.floorNumber} // Отображаем название этажа
+                            value={newParkingPlace.floorNumber}
                             readOnly
                             onClick={() => setShowDialog(true)}
                         />

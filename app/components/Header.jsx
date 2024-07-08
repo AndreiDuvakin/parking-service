@@ -21,10 +21,10 @@ function Header() {
         </button>
         <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav ml-auto">
-            <li className="nav-item"><NavLink exact className="nav-link" to="/orders" activeClassName="active">Заказы</NavLink></li>
-            <li className="nav-item"><NavLink className="nav-link" to="/owners" activeClassName="active">Клиенты</NavLink></li>
-            <li className="nav-item"><NavLink className="nav-link" to="/cars" activeClassName="active">Авто</NavLink></li>
-            <li className="nav-item"><NavLink className="nav-link" to="/parkings" activeClassName="active">Парковки</NavLink></li>
+            <li className="nav-item"><NavLink exact={"false"} className="nav-link" to="/orders" activeclassname ="active">Заказы</NavLink></li>
+            <li className="nav-item"><NavLink exact={"false"} className="nav-link" to="/owners" activeclassname ="active">Клиенты</NavLink></li>
+            <li className="nav-item"><NavLink exact={"false"} className="nav-link" to="/cars" activeclassname ="active">Авто</NavLink></li>
+            <li className="nav-item"><NavLink exact={"false"} className="nav-link" to="/parkings" activeclassname ="active">Парковки</NavLink></li>
           </ul>
           <div className="d-flex align-items-center ml-auto">
             {isAuthenticated ? (

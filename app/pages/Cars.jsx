@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import SelectionDialog from '../components/SelectionDialog.jsx';
 
 const Cars = () => {
     const [cars, setCars] = useState([]);
@@ -10,11 +11,20 @@ const Cars = () => {
     const [newCar, setNewCar] = useState({
         carNumber: '',
         carModelId: '',
+        carModelName: '',
         carMarkId: '',
+        carMarkName: '',
         carColorId: '',
-        carOwnerId: ''
+        carColorName: '',
+        carOwnerId: '',
+        carOwnerFirstName: '',
+        carOwnerLastName: ''
     });
     const [editingCarId, setEditingCarId] = useState(null);
+    const [showMarkDialog, setShowMarkDialog] = useState(false);
+    const [showModelDialog, setShowModelDialog] = useState(false);
+    const [showColorDialog, setShowColorDialog] = useState(false);
+    const [showOwnerDialog, setShowOwnerDialog] = useState(false);
 
     useEffect(() => {
         fetchCars();
@@ -131,6 +141,45 @@ const Cars = () => {
         }
     };
 
+    const handleDialogSelectMark = (selectedItem) => {
+        setNewCar({
+            ...newCar,
+            carMarkId: selectedItem.id,
+            carMarkName: selectedItem.name,
+            carModelId: "",
+            carModelName: ""
+        });
+        setShowMarkDialog(false);
+    };
+
+    const handleDialogSelectModel = (selectedItem) => {
+        setNewCar({
+            ...newCar,
+            carModelId: selectedItem.id,
+            carModelName: selectedItem.name
+        });
+        setShowModelDialog(false);
+    };
+
+    const handleDialogSelectColore = (selectedItem) => {
+        setNewCar({
+            ...newCar,
+            carColorId: selectedItem.id,
+            carColorName: selectedItem.name
+        });
+        setShowColorDialog(false);
+    };
+
+    const handleDialogSelectOwner = (selectedItem) => {
+        setNewCar({
+            ...newCar,
+            carOwnerId: selectedItem.id,
+            carOwnerFirstName: selectedItem.firstName,
+            carOwnerLastName: selectedItem.lastName
+        });
+        setShowOwnerDialog(false);
+    };
+
     const filteredModels = models.filter(model => model.markId === parseInt(newCar.carMarkId));
 
     return (
@@ -150,66 +199,93 @@ const Cars = () => {
                         onChange={handleInputChange}
                     />
                 </div>
-                <div className="form-group">
-                    <label htmlFor="carMarkId">Марка авто</label>
-                    <select
+
+                <div className="input-group mb-3">
+                    <input
+                        type="text"
                         className="form-control"
-                        id="carMarkId"
-                        name="carMarkId"
-                        value={newCar.carMarkId}
-                        onChange={handleMarkChange}
-                    >
-                        <option value="">Выберите марку</option>
-                        {marks.map(mark => (
-                            <option key={mark.id} value={mark.id}>{mark.name}</option>
-                        ))}
-                    </select>
+                        id="markId"
+                        name="markId"
+                        placeholder="Выберите марку"
+                        value={newCar.carMarkName}
+                        readOnly
+                        onClick={() => setShowMarkDialog(true)}
+                    />
+                    <div className="input-group-append">
+                        <button
+                            type="button"
+                            className="btn btn-outline-secondary"
+                            onClick={() => setShowMarkDialog(true)}
+                        >
+                            Выбрать
+                        </button>
+                    </div>
                 </div>
-                <div className="form-group">
-                    <label htmlFor="carModelId">Модель авто</label>
-                    <select
+
+                <div className="input-group mb-3">
+                    <input
+                        type="text"
                         className="form-control"
-                        id="carModelId"
-                        name="carModelId"
-                        value={newCar.carModelId}
-                        onChange={handleInputChange}
-                        disabled={!newCar.carMarkId}
-                    >
-                        <option value="">Выберите модель</option>
-                        {filteredModels.map(model => (
-                            <option key={model.id} value={model.id}>{model.name}</option>
-                        ))}
-                    </select>
+                        id="markId"
+                        name="markId"
+                        placeholder="Выберите модель"
+                        value={newCar.carModelName}
+                        readOnly
+                        onClick={() => setShowModelDialog(true)}
+                    />
+                    <div className="input-group-append">
+                        <button
+                            type="button"
+                            className="btn btn-outline-secondary"
+                            onClick={() => setShowModelDialog(true)}
+                        >
+                            Выбрать
+                        </button>
+                    </div>
                 </div>
-                <div className="form-group">
-                    <label htmlFor="carColorId">Цвет авто</label>
-                    <select
+
+                <div className="input-group mb-3">
+                    <input
+                        type="text"
                         className="form-control"
-                        id="carColorId"
-                        name="carColorId"
-                        value={newCar.carColorId}
-                        onChange={handleInputChange}
-                    >
-                        <option value="">Выберите цвет</option>
-                        {colors.map(color => (
-                            <option key={color.id} value={color.id}>{color.name}</option>
-                        ))}
-                    </select>
+                        id="markId"
+                        name="markId"
+                        placeholder="Выберите цвет"
+                        value={newCar.carColorName}
+                        readOnly
+                        onClick={() => setShowColorDialog(true)}
+                    />
+                    <div className="input-group-append">
+                        <button
+                            type="button"
+                            className="btn btn-outline-secondary"
+                            onClick={() => setShowColorDialog(true)}
+                        >
+                            Выбрать
+                        </button>
+                    </div>
                 </div>
-                <div className="form-group">
-                    <label htmlFor="carOwnerId">Владелец авто</label>
-                    <select
+
+                <div className="input-group mb-3">
+                    <input
+                        type="text"
                         className="form-control"
-                        id="carOwnerId"
-                        name="carOwnerId"
-                        value={newCar.carOwnerId}
-                        onChange={handleInputChange}
-                    >
-                        <option value="">Выберите владельца</option>
-                        {owners.map(owner => (
-                            <option key={owner.id} value={owner.id}>{owner.firstName} {owner.lastName}</option>
-                        ))}
-                    </select>
+                        id="markId"
+                        name="markId"
+                        placeholder="Выберите владельца"
+                        value={newCar.carOwnerLastName && newCar.carOwnerFirstName ? `${newCar.carOwnerLastName} ${newCar.carOwnerFirstName}` : null}
+                        readOnly
+                        onClick={() => setShowOwnerDialog(true)}
+                    />
+                    <div className="input-group-append">
+                        <button
+                            type="button"
+                            className="btn btn-outline-secondary"
+                            onClick={() => setShowOwnerDialog(true)}
+                        >
+                            Выбрать
+                        </button>
+                    </div>
                 </div>
                 <button type="submit" className="btn btn-primary">
                     {editingCarId ? 'Обновить' : 'Сохранить'}
@@ -253,6 +329,50 @@ const Cars = () => {
                     ))}
                 </tbody>
             </table>
+            <SelectionDialog
+                show={showMarkDialog}
+                handleClose={() => setShowMarkDialog(false)}
+                items={marks}
+                columns={[
+                    { key: 'id', label: 'ID' },
+                    { key: 'name', label: 'Марка' },
+                ]}
+                onSelect={handleDialogSelectMark}
+            />
+
+            <SelectionDialog
+                show={showModelDialog}
+                handleClose={() => setShowModelDialog(false)}
+                items={filteredModels}
+                columns={[
+                    { key: 'id', label: 'ID' },
+                    { key: 'name', label: 'Модель' },
+                ]}
+                onSelect={handleDialogSelectModel}
+            />
+
+            <SelectionDialog
+                show={showColorDialog}
+                handleClose={() => setShowColorDialog(false)}
+                items={colors}
+                columns={[
+                    { key: 'id', label: 'ID' },
+                    { key: 'name', label: 'Цвет' },
+                ]}
+                onSelect={handleDialogSelectColore}
+            />
+
+            <SelectionDialog
+                show={showOwnerDialog}
+                handleClose={() => setShowOwnerDialog(false)}
+                items={owners}
+                columns={[
+                    { key: 'id', label: 'ID' },
+                    { key: 'lastName', label: 'Фамилия' },
+                    { key: 'firstName', label: 'Имя' },
+                ]}
+                onSelect={handleDialogSelectOwner}
+            />
         </div>
     );
 };
