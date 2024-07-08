@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import SelectionDialog from '../components/SelectionDialog.jsx';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
 
 const Orders = () => {
     const user = JSON.parse(localStorage.getItem('user'));
     const [orders, setOrders] = useState([]);
     const [cars, setCars] = useState([]);
     const [parkingPlaces, setParkingPlaces] = useState([]);
+    const [floors, setFloors] = useState([]);
+    const [currentFloorIndex, setCurrentFloorIndex] = useState(0);
     const [newOrder, setNewOrder] = useState({
         paitDays: '',
         startDate: getCurrentDate(),
@@ -18,13 +21,12 @@ const Orders = () => {
         parkingPlaceNumber: ''
     });
     const [editingOrderId, setEditingOrderId] = useState(null);
-    const [showCarDialog, setShowCarDialog] = useState(false);
-    const [showPlaceDialog, setShowPlaceDialog] = useState(false);
 
     useEffect(() => {
         fetchOrders();
         fetchCars();
         fetchParkingPlaces();
+        fetchFloors();
     }, []);
 
     const fetchOrders = async () => {
@@ -33,6 +35,15 @@ const Orders = () => {
             setOrders(response.data);
         } catch (error) {
             console.error('Error fetching orders:', error);
+        }
+    };
+
+    const fetchFloors = async () => {
+        try {
+            const response = await axios.get('https://localhost:7112/api/floors');
+            setFloors(response.data);
+        } catch (error) {
+            console.error('Error fetching floors:', error);
         }
     };
 
@@ -128,24 +139,17 @@ const Orders = () => {
         }
     };
 
-    const handleDialogSelectCar = (selecteItem) => {
-        setNewOrder({
-            ...newOrder,
-            carNumber: selecteItem.number,
-            carId: selecteItem.id
+    const handleFloorChange = (increment) => {
+        setCurrentFloorIndex(prevIndex => {
+            let newIndex = prevIndex + increment;
+            if (newIndex >= floors.length) {
+                newIndex = 0;
+            } else if (newIndex < 0) {
+                newIndex = floors.length - 1;
+            }
+            return newIndex;
         });
-        setShowCarDialog(false);
     };
-
-    const handleDialogSelectPlace = (selecteItem) => {
-        setNewOrder({
-            ...newOrder,
-            parkingPlaceId: selecteItem.id,
-            parkingPlaceNumber: selecteItem.number
-        });
-        setShowPlaceDialog(false);
-    };
-
 
     function getCurrentDate() {
         const now = new Date();
@@ -246,6 +250,21 @@ const Orders = () => {
                         </button>
                     </div>
                 </div>
+                <div className="mt-3 d-flex align-items-center mb-3">
+                    <div className="col-4">
+                        <a className="btn btn-link" onClick={() => handleFloorChange(-1)}>
+                            <FontAwesomeIcon icon={faChevronLeft} />
+                        </a>
+                    </div>
+                    <div className="col-4 text-center">
+                        <span>{floors.length > 0 && floors[currentFloorIndex].number} этаж</span>
+                    </div>
+                    <div className="col-4 text-right">
+                        <a className="btn btn-link" onClick={() => handleFloorChange(1)}>
+                            <FontAwesomeIcon icon={faChevronRight} />
+                        </a>
+                    </div>
+                </div>
                 <button type="submit" className="btn btn-primary">
                     {editingOrderId ? 'Обновить' : 'Создать'}
                 </button>
@@ -290,30 +309,6 @@ const Orders = () => {
                     ))}
                 </tbody>
             </table>
-
-            <SelectionDialog
-                show={showCarDialog}
-                handleClose={() => setShowCarDialog(false)}
-                items={cars}
-                columns={[
-                    { key: 'id', label: 'ID' },
-                    { key: 'number', label: 'Номер автомобиля' },
-                ]}
-                onSelect={handleDialogSelectCar}
-            />
-
-            <SelectionDialog
-                show={showPlaceDialog}
-                handleClose={() => setShowPlaceDialog(false)}
-                items={
-                    parkingPlaces.filter(place => (!newOrder.isElectricCar || place.hasCharging) && newOrder.carId)
-                }
-                columns={[
-                    { key: 'id', label: 'ID' },
-                    { key: 'number', label: 'Номер парковочного места' },
-                ]}
-                onSelect={handleDialogSelectPlace}
-            />
         </div>
     );
 };
