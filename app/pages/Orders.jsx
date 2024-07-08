@@ -32,6 +32,7 @@ const Orders = () => {
     const fetchOrders = async () => {
         try {
             const response = await axios.get('https://localhost:7112/api/Orders');
+            console.log(response.data);
             setOrders(response.data);
         } catch (error) {
             console.error('Error fetching orders:', error);
@@ -265,6 +266,14 @@ const Orders = () => {
                         </a>
                     </div>
                 </div>
+                <div className="mt-4 mb-3">
+                    <div className="floor-plan">
+                        <h4 className="floor-plan-header">Схема этажа</h4>
+                        <div className="floor-plan-container" style={{ maxHeight: '600px', overflowY: 'auto', backgroundColor: '#f2f2f2', padding: '10px' }}>
+                            {/* Здесь будет ваша интерактивная схема этажа в будущем */}
+                        </div>
+                    </div>
+                </div>
                 <button type="submit" className="btn btn-primary">
                     {editingOrderId ? 'Обновить' : 'Создать'}
                 </button>
@@ -276,6 +285,7 @@ const Orders = () => {
                         <th>ID</th>
                         <th>Оплаченные дни</th>
                         <th>Дата начала</th>
+                        <th>Дата окончания</th>
                         <th>Задержка</th>
                         <th>Автомобиль</th>
                         <th>Место для парковки</th>
@@ -288,6 +298,7 @@ const Orders = () => {
                             <td>{order.id}</td>
                             <td>{order.paitDays}</td>
                             <td>{new Date(order.startDate).toLocaleDateString()}</td>
+                            <td>{order.endDate != '0001-01-01T00:00:00' ? new Date(order.endDate).toLocaleDateString() : '-'}</td>
                             <td>{order.isDelay ? 'Да' : 'Нет'}</td>
                             <td>{order.carNumber}</td>
                             <td>{order.parkingPlaceNumber}</td>
