@@ -81,9 +81,8 @@ const Cars = () => {
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
-        setNewCar({ ...newCar, [name]: value });
+        setNewCar({ ...newCar, [name]: value || '' });
     };
-
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -123,19 +122,19 @@ const Cars = () => {
     };
 
     const handleEdit = (car) => {
+        console.log(car);
         setNewCar({
             carNumber: car.number,
             carModelId: car.modelId,
             carMarkId: car.markId,
             carColorId: car.colorId,
             carOwnerId: car.ownerId,
-            carModelName: car.carModelName,
-            carMarkName: car.carMarkName,
-            carColorName: car.carColorName,
-            carOwnerFirstName: car.carOwnerFirstName,
-            carOwnerLastName: car.ownerLastName
+            carModelName: car.modelName,
+            carMarkName: car.markName || '',
+            carColorName: car.colorName || '',
+            carOwnerFirstName: car.ownerFirstName || '',
+            carOwnerLastName: car.ownerLastName || ''
         });
-        console.log(car);
         setEditingCarId(car.id);
     };
 
@@ -153,8 +152,8 @@ const Cars = () => {
             ...newCar,
             carMarkId: selectedItem.id,
             carMarkName: selectedItem.name,
-            carModelId: "",
-            carModelName: ""
+            carModelId: '',
+            carModelName: ''
         });
         setShowMarkDialog(false);
     };
@@ -168,7 +167,7 @@ const Cars = () => {
         setShowModelDialog(false);
     };
 
-    const handleDialogSelectColore = (selectedItem) => {
+    const handleDialogSelectColor = (selectedItem) => {
         setNewCar({
             ...newCar,
             carColorId: selectedItem.id,
@@ -280,7 +279,7 @@ const Cars = () => {
                         id="markId"
                         name="markId"
                         placeholder="Выберите владельца"
-                        value={newCar.carOwnerLastName && newCar.carOwnerFirstName ? `${newCar.carOwnerLastName} ${newCar.carOwnerFirstName}` : ""}
+                        value={newCar.carOwnerLastName && newCar.carOwnerFirstName ? `${newCar.carOwnerLastName} ${newCar.carOwnerFirstName}` : ''}
                         readOnly
                         onClick={() => setShowOwnerDialog(true)}
                     />
@@ -366,7 +365,7 @@ const Cars = () => {
                     { key: 'id', label: 'ID' },
                     { key: 'name', label: 'Цвет' },
                 ]}
-                onSelect={handleDialogSelectColore}
+                onSelect={handleDialogSelectColor}
             />
 
             <SelectionDialog
