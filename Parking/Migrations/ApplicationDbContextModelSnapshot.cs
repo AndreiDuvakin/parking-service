@@ -154,6 +154,9 @@ namespace Parking.Migrations
                     b.Property<int>("CarId")
                         .HasColumnType("integer");
 
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<bool>("IsDelay")
                         .HasColumnType("boolean");
 

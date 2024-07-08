@@ -12,6 +12,8 @@ namespace Parking.Domain.Core
 
         [Required]
         public DateTime StartDate { get; set; }
+        
+        public DateTime EndDate { get; set; }
 
         [Required]
         public bool IsDelay { get; set; } = false;
