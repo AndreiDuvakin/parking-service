@@ -191,18 +191,20 @@ const Parkings = () => {
                             <td>{parkingPlace.isFree ? 'Да' : 'Нет'}</td>
                             <td>{parkingPlace.floorNumber}</td>
                             <td>
-                                <button
-                                    className="btn btn-warning mr-2"
-                                    onClick={() => handleEdit(parkingPlace)}
-                                >
-                                    Изменить
-                                </button>
-                                <button
-                                    className="btn btn-danger"
-                                    onClick={() => handleDelete(parkingPlace.id)}
-                                >
-                                    Удалить
-                                </button>
+                                <div className="btn-group">
+                                    <button
+                                        className="btn btn-warning"
+                                        onClick={() => handleEdit(order)}
+                                    >
+                                        Изменить
+                                    </button>
+                                    <button
+                                        className="btn btn-danger"
+                                        onClick={() => handleDelete(order.id)}
+                                    >
+                                        Удалить
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     ))}

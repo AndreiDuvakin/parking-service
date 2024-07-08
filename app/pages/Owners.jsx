@@ -189,18 +189,20 @@ const Owners = () => {
                             <td>{owner.email}</td>
                             <td>{new Date(owner.birthday).toLocaleDateString()}</td>
                             <td>
-                                <button
-                                    className="btn btn-warning mr-2"
-                                    onClick={() => handleEdit(owner)}
-                                >
-                                    Изменить
-                                </button>
-                                <button
-                                    className="btn btn-danger"
-                                    onClick={() => handleDelete(owner.id)}
-                                >
-                                    Удалить
-                                </button>
+                                <div className="btn-group">
+                                    <button
+                                        className="btn btn-warning"
+                                        onClick={() => handleEdit(order)}
+                                    >
+                                        Изменить
+                                    </button>
+                                    <button
+                                        className="btn btn-danger"
+                                        onClick={() => handleDelete(order.id)}
+                                    >
+                                        Удалить
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     ))}

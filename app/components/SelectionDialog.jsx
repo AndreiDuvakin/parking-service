@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import './SelectionDialog.css'; // Импортируем CSS-файл для дополнительных стилей
+import './Dialog.css';
 
 const SelectionDialog = ({ show, handleClose, items, columns, onSelect }) => {
     const [searchTerm, setSearchTerm] = useState('');

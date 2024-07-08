@@ -315,18 +315,20 @@ const Cars = () => {
                             <td>{car.colorName}</td>
                             <td>{car.ownerFirstName} {car.ownerLastName}</td>
                             <td>
-                                <button
-                                    className="btn btn-warning mr-2"
-                                    onClick={() => handleEdit(car)}
-                                >
-                                    Изменить
-                                </button>
-                                <button
-                                    className="btn btn-danger"
-                                    onClick={() => handleDelete(car.id)}
-                                >
-                                    Удалить
-                                </button>
+                                <div className="btn-group">
+                                    <button
+                                        className="btn btn-warning"
+                                        onClick={() => handleEdit(order)}
+                                    >
+                                        Изменить
+                                    </button>
+                                    <button
+                                        className="btn btn-danger"
+                                        onClick={() => handleDelete(order.id)}
+                                    >
+                                        Удалить
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     ))}

@@ -3,6 +3,7 @@ import axios from 'axios';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import SelectionDialog from '../components/SelectionDialog.jsx';
+import EndDateDialog from '../components/EndDateDialog.jsx';
 
 const Orders = () => {
     const user = JSON.parse(localStorage.getItem('user'));
@@ -24,6 +25,7 @@ const Orders = () => {
     const [editingOrderId, setEditingOrderId] = useState(null);
     const [showCarDialog, setShowCarDialog] = useState(false);
     const [showPlaceDialog, setShowPlaceDialog] = useState(false);
+    const [showSuccesOrderDialig, setShowSuccesOrderDialig] = useState(null);
 
     useEffect(() => {
         fetchOrders();
@@ -92,7 +94,8 @@ const Orders = () => {
             isDelay: newOrder.isDelay,
             carId: parseInt(newOrder.carId),
             staffId: user?.id,
-            parkingPlaceId: parseInt(newOrder.parkingPlaceId)
+            parkingPlaceId: parseInt(newOrder.parkingPlaceId),
+            endDate: newOrder.endDate
         };
 
         try {
@@ -110,7 +113,7 @@ const Orders = () => {
                 isElectricCar: false,
                 parkingPlaceId: '',
                 carNumber: '',
-                parkingPlaceNumber: ''
+                parkingPlaceNumber: '',
             });
             setEditingOrderId(null);
         } catch (error) {
@@ -131,7 +134,7 @@ const Orders = () => {
             carNumber: order.carNumber
         });
         setEditingOrderId(order.id);
-    };
+    }
 
     const handleDelete = async (orderId) => {
         try {
@@ -319,23 +322,34 @@ const Orders = () => {
                             <td>{order.id}</td>
                             <td>{order.paitDays}</td>
                             <td>{new Date(order.startDate).toLocaleDateString()}</td>
-                            <td>{order.endDate != '0001-01-01T00:00:00' ? new Date(order.endDate).toLocaleDateString() : '-'}</td>
+                            <td>{order.endDate.split('T')[0] != '0001-01-01' ? new Date(order.endDate).toLocaleDateString() : '-'}</td>
                             <td>{order.isDelay ? 'Да' : 'Нет'}</td>
                             <td>{order.carNumber}</td>
                             <td>{order.parkingPlaceNumber}</td>
                             <td>
-                                <button
-                                    className="btn btn-warning mr-2"
-                                    onClick={() => handleEdit(order)}
-                                >
-                                    Изменить
-                                </button>
-                                <button
-                                    className="btn btn-danger"
-                                    onClick={() => handleDelete(order.id)}
-                                >
-                                    Удалить
-                                </button>
+                                <div className="btn-group">
+                                    <button
+                                        className="btn btn-warning"
+                                        onClick={() => handleEdit(order)}
+                                    >
+                                        Изменить
+                                    </button>
+                                    <button
+                                        className="btn btn-danger"
+                                        onClick={() => handleDelete(order.id)}
+                                    >
+                                        Удалить
+                                    </button>
+                                    {
+                                        order.endDate.split('T')[0] == '0001-01-01' &&
+                                        <button
+                                            className='btn btn-success'
+                                            onClick={() => setShowSuccesOrderDialig(order)}
+                                        >
+                                            Завершить
+                                        </button>
+                                    }
+                                </div>
                             </td>
                         </tr>
                     ))}
@@ -364,6 +378,21 @@ const Orders = () => {
                     { key: 'number', label: 'Номер парковочного места' },
                 ]}
                 onSelect={handleDialogSelectPlace}
+            />
+
+            <EndDateDialog
+                order={showSuccesOrderDialig}
+                onClose={() => setShowSuccesOrderDialig(null)}
+                onSave={
+                    (selectedDate, orderId) => {
+                        setNewOrder({
+                            ...newOrder,
+                            endDate: selectedDate
+                        });
+                        setEditingOrderId(orderId);
+                        handleSubmit();
+                    }
+                }
             />
         </div>
     );
