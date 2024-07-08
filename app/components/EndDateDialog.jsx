@@ -23,7 +23,7 @@ const EndDateDialog = ({ order, onSave, onClose }) => {
     const handleSave = () => {
         if (!order) return;
 
-        onSave(endDate, order.id);
+        onSave(endDate, order);
         onClose();
     };
 

@@ -85,17 +85,14 @@ const Orders = () => {
         }
     };
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-
+    const submitOrder = async () => {
         const orderDto = {
             paitDays: parseInt(newOrder.paitDays),
             startDate: newOrder.startDate,
             isDelay: newOrder.isDelay,
             carId: parseInt(newOrder.carId),
             staffId: user?.id,
-            parkingPlaceId: parseInt(newOrder.parkingPlaceId),
-            endDate: newOrder.endDate
+            parkingPlaceId: parseInt(newOrder.parkingPlaceId)
         };
 
         try {
@@ -119,6 +116,11 @@ const Orders = () => {
         } catch (error) {
             console.error('Error adding or updating order:', error);
         }
+    }
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        submitOrder();
     };
 
     const handleEdit = (order) => {
@@ -384,13 +386,19 @@ const Orders = () => {
                 order={showSuccesOrderDialig}
                 onClose={() => setShowSuccesOrderDialig(null)}
                 onSave={
-                    (selectedDate, orderId) => {
-                        setNewOrder({
-                            ...newOrder,
+                    async (selectedDate, order) => {
+                        const orderDto = {
+                            paitDays: parseInt(order.paitDays),
+                            startDate: order.startDate,
+                            isDelay: order.isDelay,
+                            carId: parseInt(order.carId),
+                            staffId: user?.id,
+                            parkingPlaceId: parseInt(order.parkingPlaceId),
                             endDate: selectedDate
-                        });
-                        setEditingOrderId(orderId);
-                        handleSubmit();
+                        };
+
+                        await axios.put(`https://localhost:7112/api/Orders/${order.id}`, orderDto);
+                        fetchOrders();
                     }
                 }
             />
