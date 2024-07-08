@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import SelectionDialog from '../components/SelectionDialog.jsx';
 
 const Parkings = () => {
     const [parkingPlaces, setParkingPlaces] = useState([]);
@@ -11,6 +12,7 @@ const Parkings = () => {
         floorId: ''
     });
     const [editingParkingPlaceId, setEditingParkingPlaceId] = useState(null);
+    const [showDialog, setShowDialog] = useState(false);
 
     useEffect(() => {
         fetchParkingPlaces();
@@ -56,7 +58,6 @@ const Parkings = () => {
 
         try {
             if (editingParkingPlaceId) {
-                console.log(parkingPlaceDto);
                 await axios.put(`https://localhost:7112/api/parkingplaces/${editingParkingPlaceId}`, parkingPlaceDto);
             } else {
                 await axios.post('https://localhost:7112/api/parkingplaces', parkingPlaceDto);
@@ -93,10 +94,14 @@ const Parkings = () => {
         }
     };
 
+    const handleDialogSelect = (selectedItem) => {
+        setNewParkingPlace({ ...newParkingPlace, floorId: selectedItem.id });
+        setShowDialog(false);
+    };
+
     return (
         <div className="container mt-4">
             <h3>Парковочные места</h3>
-            <p>Выберите поле с парковочным местом</p>
             <form onSubmit={handleSubmit}>
                 <div className="form-group">
                     <label htmlFor="number">Номер места</label>
@@ -134,18 +139,27 @@ const Parkings = () => {
                 </div>
                 <div className="form-group">
                     <label htmlFor="floorId">Этаж</label>
-                    <select
-                        className="form-control"
-                        id="floorId"
-                        name="floorId"
-                        value={newParkingPlace.floorId}
-                        onChange={handleInputChange}
-                    >
-                        <option value="">Выберите этаж</option>
-                        {floors.map(floor => (
-                            <option key={floor.id} value={floor.id}>{floor.number}</option>
-                        ))}
-                    </select>
+                    <div className="input-group">
+                        <input
+                            type="text"
+                            className="form-control"
+                            id="floorId"
+                            name="floorId"
+                            placeholder="Выберите этаж"
+                            value={newParkingPlace.floorId}
+                            readOnly
+                            onClick={() => setShowDialog(true)}
+                        />
+                        <div className="input-group-append">
+                            <button
+                                type="button"
+                                className="btn btn-outline-secondary"
+                                onClick={() => setShowDialog(true)}
+                            >
+                                Выбрать
+                            </button>
+                        </div>
+                    </div>
                 </div>
                 <button type="submit" className="btn btn-primary">
                     {editingParkingPlaceId ? 'Обновить' : 'Сохранить'}
@@ -187,6 +201,15 @@ const Parkings = () => {
                     ))}
                 </tbody>
             </table>
+            <SelectionDialog
+                show={showDialog}
+                handleClose={() => setShowDialog(false)}
+                items={floors}
+                columns={[
+                    { key: 'number', label: 'Этаж' },
+                ]}
+                onSelect={handleDialogSelect}
+            />
         </div>
     );
 };
