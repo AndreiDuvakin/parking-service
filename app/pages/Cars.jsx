@@ -94,8 +94,6 @@ const Cars = () => {
             modelId: newCar.carModelId
         };
 
-        console.log(carDto);
-
         try {
             if (editingCarId) {
                 await axios.put(`https://localhost:7112/api/Cars/${editingCarId}`, carDto);
@@ -122,7 +120,6 @@ const Cars = () => {
     };
 
     const handleEdit = (car) => {
-        console.log(car);
         setNewCar({
             carNumber: car.number,
             carModelId: car.modelId,

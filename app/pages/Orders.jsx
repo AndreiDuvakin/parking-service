@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import SelectionDialog from '../components/SelectionDialog.jsx';
 
 const Orders = () => {
     const user = JSON.parse(localStorage.getItem('user'));
@@ -8,13 +9,17 @@ const Orders = () => {
     const [parkingPlaces, setParkingPlaces] = useState([]);
     const [newOrder, setNewOrder] = useState({
         paitDays: '',
-        startDate: '',
+        startDate: getCurrentDate(),
         isDelay: false,
         carId: '',
         isElectricCar: false,
-        parkingPlaceId: ''
+        parkingPlaceId: '',
+        carNumber: '',
+        parkingPlaceNumber: ''
     });
     const [editingOrderId, setEditingOrderId] = useState(null);
+    const [showCarDialog, setShowCarDialog] = useState(false);
+    const [showPlaceDialog, setShowPlaceDialog] = useState(false);
 
     useEffect(() => {
         fetchOrders();
@@ -85,11 +90,13 @@ const Orders = () => {
             fetchOrders();
             setNewOrder({
                 paitDays: '',
-                startDate: '',
+                startDate: getCurrentDate(),
                 isDelay: false,
                 carId: '',
                 isElectricCar: false,
-                parkingPlaceId: ''
+                parkingPlaceId: '',
+                carNumber: '',
+                parkingPlaceNumber: ''
             });
             setEditingOrderId(null);
         } catch (error) {
@@ -105,7 +112,9 @@ const Orders = () => {
             isDelay: order.isDelay,
             carId: order.carId.toString(),
             isElectricCar: selectedCar ? selectedCar.isElectric : false,
-            parkingPlaceId: order.parkingPlaceId.toString()
+            parkingPlaceId: order.parkingPlaceId.toString(),
+            parkingPlaceNumber: order.parkingPlaceNumber,
+            carNumber: order.carNumber
         });
         setEditingOrderId(order.id);
     };
@@ -118,6 +127,41 @@ const Orders = () => {
             console.error('Error deleting order:', error);
         }
     };
+
+    const handleDialogSelectCar = (selecteItem) => {
+        setNewOrder({
+            ...newOrder,
+            carNumber: selecteItem.number,
+            carId: selecteItem.id
+        });
+        setShowCarDialog(false);
+    };
+
+    const handleDialogSelectPlace = (selecteItem) => {
+        setNewOrder({
+            ...newOrder,
+            parkingPlaceId: selecteItem.id,
+            parkingPlaceNumber: selecteItem.number
+        });
+        setShowPlaceDialog(false);
+    };
+
+
+    function getCurrentDate() {
+        const now = new Date();
+        const year = now.getFullYear();
+        let month = now.getMonth() + 1;
+        let day = now.getDate();
+
+        if (month < 10) {
+            month = `0${month}`;
+        }
+        if (day < 10) {
+            day = `0${day}`;
+        }
+
+        return `${year}-${month}-${day}`;
+    }
 
     return (
         <div className="container mt-4">
@@ -158,39 +202,49 @@ const Orders = () => {
                     />
                     <label className='form-check-label' htmlFor="isDelay">Задержка</label>
                 </div>
-                <div className="form-group">
-                    <label htmlFor="carId">Автомобиль</label>
-                    <select
+
+                <div className="input-group mb-3">
+                    <input
+                        type="text"
                         className="form-control"
-                        id="carId"
-                        name="carId"
-                        value={newOrder.carId}
-                        onChange={handleInputChange}
-                    >
-                        <option value="">Выберите автомобиль</option>
-                        {cars.map(car => (
-                            <option key={car.id} value={car.id}>{car.number}</option>
-                        ))}
-                    </select>
+                        id="markId"
+                        name="markId"
+                        placeholder="Выберите автомобиль"
+                        value={newOrder.carNumber}
+                        readOnly
+                        onClick={() => setShowCarDialog(true)}
+                    />
+                    <div className="input-group-append">
+                        <button
+                            type="button"
+                            className="btn btn-outline-secondary"
+                            onClick={() => setShowCarDialog(true)}
+                        >
+                            Выбрать
+                        </button>
+                    </div>
                 </div>
-                <div className="form-group">
-                    <label htmlFor="parkingPlaceId">Место для парковки</label>
-                    <select
+
+                <div className="input-group mb-3">
+                    <input
+                        type="text"
                         className="form-control"
-                        id="parkingPlaceId"
-                        name="parkingPlaceId"
-                        value={newOrder.parkingPlaceId}
-                        onChange={handleInputChange}
-                        disabled={!newOrder.carId}
-                    >
-                        <option value="">Выберите место для парковки</option>
-                        {parkingPlaces
-                            .filter(place => !newOrder.isElectricCar || place.hasCharging)
-                            .map(place => (
-                                <option key={place.id} value={place.id}>{place.number}</option>
-                            ))
-                        }
-                    </select>
+                        id="markId"
+                        name="markId"
+                        placeholder="Выберите парковочное место"
+                        value={newOrder.parkingPlaceNumber}
+                        readOnly
+                        onClick={() => setShowPlaceDialog(true)}
+                    />
+                    <div className="input-group-append">
+                        <button
+                            type="button"
+                            className="btn btn-outline-secondary"
+                            onClick={() => setShowPlaceDialog(true)}
+                        >
+                            Выбрать
+                        </button>
+                    </div>
                 </div>
                 <button type="submit" className="btn btn-primary">
                     {editingOrderId ? 'Обновить' : 'Создать'}
@@ -236,6 +290,30 @@ const Orders = () => {
                     ))}
                 </tbody>
             </table>
+
+            <SelectionDialog
+                show={showCarDialog}
+                handleClose={() => setShowCarDialog(false)}
+                items={cars}
+                columns={[
+                    { key: 'id', label: 'ID' },
+                    { key: 'number', label: 'Номер автомобиля' },
+                ]}
+                onSelect={handleDialogSelectCar}
+            />
+
+            <SelectionDialog
+                show={showPlaceDialog}
+                handleClose={() => setShowPlaceDialog(false)}
+                items={
+                    parkingPlaces.filter(place => (!newOrder.isElectricCar || place.hasCharging) && newOrder.carId)
+                }
+                columns={[
+                    { key: 'id', label: 'ID' },
+                    { key: 'number', label: 'Номер парковочного места' },
+                ]}
+                onSelect={handleDialogSelectPlace}
+            />
         </div>
     );
 };
