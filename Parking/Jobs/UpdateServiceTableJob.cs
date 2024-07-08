@@ -23,9 +23,9 @@ namespace Parking.Jobs
                 await connection.OpenAsync();
 
                 string query = @"
-                    UPDATE order
-                    SET isDelay = CASE
-                        WHEN start_date + INTERVAL '1 day' * pait_day < current_timestamp THEN true
+                    UPDATE ""Orders""
+                    SET ""IsDelay"" = CASE
+                        WHEN ""StartDate"" + INTERVAL '1 day' * ""PaitDays"" < current_timestamp THEN true
                         ELSE false
                     END";
 

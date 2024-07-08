@@ -41,11 +41,17 @@ builder.Services.AddQuartz(q =>
 {
     q.UseMicrosoftDependencyInjectionJobFactory();
 
-    // Создаем задание
     var jobKey = new JobKey("UpdateServiceTableJob");
     q.AddJob<UpdateServiceTableJob>(opts => opts.WithIdentity(jobKey));
+    
+    /*q.AddTrigger(opts => opts
+        .ForJob(jobKey)
+        .WithIdentity("UpdateServiceTableJob-trigger")
+        .WithSimpleSchedule(x => x
+            .WithIntervalInSeconds(30)
+            .RepeatForever()));*/
 
-    // Создаем триггер, который будет срабатывать два раза в день
+
     q.AddTrigger(opts => opts
         .ForJob(jobKey)
         .WithIdentity("UpdateServiceTableJob-trigger")
@@ -56,7 +62,6 @@ builder.Services.AddQuartz(q =>
 });
 
 builder.Services.AddQuartzHostedService(q => q.WaitForJobsToComplete = true);
-
 
 // Register Swagger services
 builder.Services.AddEndpointsApiExplorer();
