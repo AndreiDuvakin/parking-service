@@ -151,6 +151,18 @@ const Orders = () => {
         setShowCarDialog(false);
     };
 
+    const handleFloorChange = (increment) => {
+        setCurrentFloorIndex(prevIndex => {
+            let newIndex = prevIndex + increment;
+            if (newIndex >= floors.length) {
+                newIndex = 0;
+            } else if (newIndex < 0) {
+                newIndex = floors.length - 1;
+            }
+            return newIndex;
+        });
+    };
+
     const handleDialogSelectPlace = (selecteItem) => {
         setNewOrder({
             ...newOrder,
