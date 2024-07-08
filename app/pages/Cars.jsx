@@ -84,10 +84,6 @@ const Cars = () => {
         setNewCar({ ...newCar, [name]: value });
     };
 
-    const handleMarkChange = (e) => {
-        const { value } = e.target;
-        setNewCar({ ...newCar, carMarkId: value, carModelId: '' });
-    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -111,9 +107,14 @@ const Cars = () => {
             setNewCar({
                 carNumber: '',
                 carModelId: '',
+                carModelName: '',
                 carMarkId: '',
+                carMarkName: '',
                 carColorId: '',
-                carOwnerId: ''
+                carColorName: '',
+                carOwnerId: '',
+                carOwnerFirstName: '',
+                carOwnerLastName: ''
             });
             setEditingCarId(null);
         } catch (error) {
@@ -127,8 +128,14 @@ const Cars = () => {
             carModelId: car.modelId,
             carMarkId: car.markId,
             carColorId: car.colorId,
-            carOwnerId: car.ownerId
+            carOwnerId: car.ownerId,
+            carModelName: car.carModelName,
+            carMarkName: car.carMarkName,
+            carColorName: car.carColorName,
+            carOwnerFirstName: car.carOwnerFirstName,
+            carOwnerLastName: car.ownerLastName
         });
+        console.log(car);
         setEditingCarId(car.id);
     };
 
@@ -273,7 +280,7 @@ const Cars = () => {
                         id="markId"
                         name="markId"
                         placeholder="Выберите владельца"
-                        value={newCar.carOwnerLastName && newCar.carOwnerFirstName ? `${newCar.carOwnerLastName} ${newCar.carOwnerFirstName}` : null}
+                        value={newCar.carOwnerLastName && newCar.carOwnerFirstName ? `${newCar.carOwnerLastName} ${newCar.carOwnerFirstName}` : ""}
                         readOnly
                         onClick={() => setShowOwnerDialog(true)}
                     />

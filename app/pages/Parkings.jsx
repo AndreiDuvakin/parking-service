@@ -9,7 +9,8 @@ const Parkings = () => {
         number: '',
         hasCharging: false,
         isFree: true,
-        floorId: ''
+        floorId: '',
+        floorNumber: ''
     });
     const [editingParkingPlaceId, setEditingParkingPlaceId] = useState(null);
     const [showDialog, setShowDialog] = useState(false);
@@ -67,7 +68,8 @@ const Parkings = () => {
                 number: '',
                 hasCharging: false,
                 isFree: true,
-                floorId: ''
+                floorId: '',
+                floorNumber: ''
             });
             setEditingParkingPlaceId(null);
         } catch (error) {
