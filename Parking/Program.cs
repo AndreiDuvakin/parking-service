@@ -41,24 +41,27 @@ builder.Services.AddQuartz(q =>
 {
     q.UseMicrosoftDependencyInjectionJobFactory();
 
-    var jobKey = new JobKey("UpdateServiceTableJob");
-    q.AddJob<UpdateServiceTableJob>(opts => opts.WithIdentity(jobKey));
-    
-    /*q.AddTrigger(opts => opts
-        .ForJob(jobKey)
-        .WithIdentity("UpdateServiceTableJob-trigger")
-        .WithSimpleSchedule(x => x
-            .WithIntervalInSeconds(30)
-            .RepeatForever()));*/
-
+    var updateServiceTableJobKey = new JobKey("UpdateServiceTableJob");
+    q.AddJob<UpdateServiceTableJob>(opts => opts.WithIdentity(updateServiceTableJobKey));
 
     q.AddTrigger(opts => opts
-        .ForJob(jobKey)
+        .ForJob(updateServiceTableJobKey)
         .WithIdentity("UpdateServiceTableJob-trigger")
-        .WithDailyTimeIntervalSchedule(x => x
+        .WithSimpleSchedule(x => x
             .WithIntervalInHours(12)
-            .OnEveryDay()
-            .StartingDailyAt(TimeOfDay.HourAndMinuteOfDay(0, 0))));
+            .RepeatForever())
+        .StartNow());
+
+    var updateParkingPlacesJobKey = new JobKey("UpdateParkingPlacesJob");
+    q.AddJob<UpdateParkingPlacesJob>(opts => opts.WithIdentity(updateParkingPlacesJobKey));
+
+    q.AddTrigger(opts => opts
+        .ForJob(updateParkingPlacesJobKey)
+        .WithIdentity("UpdateParkingPlacesJob-trigger")
+        .WithSimpleSchedule(x => x
+            .WithIntervalInSeconds(15)
+            .RepeatForever())
+        .StartNow());
 });
 
 builder.Services.AddQuartzHostedService(q => q.WaitForJobsToComplete = true);
