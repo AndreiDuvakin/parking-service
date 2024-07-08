@@ -95,7 +95,11 @@ const Parkings = () => {
     };
 
     const handleDialogSelect = (selectedItem) => {
-        setNewParkingPlace({ ...newParkingPlace, floorId: selectedItem.id });
+        setNewParkingPlace({
+            ...newParkingPlace,
+            floorId: selectedItem.id,
+            floorNumber: selectedItem.number  // Добавляем название этажа для отображения
+        });
         setShowDialog(false);
     };
 
@@ -146,7 +150,7 @@ const Parkings = () => {
                             id="floorId"
                             name="floorId"
                             placeholder="Выберите этаж"
-                            value={newParkingPlace.floorId}
+                            value={newParkingPlace.floorNumber} // Отображаем название этажа
                             readOnly
                             onClick={() => setShowDialog(true)}
                         />
@@ -201,11 +205,13 @@ const Parkings = () => {
                     ))}
                 </tbody>
             </table>
+
             <SelectionDialog
                 show={showDialog}
                 handleClose={() => setShowDialog(false)}
                 items={floors}
                 columns={[
+                    { key: 'id', label: 'ID' },
                     { key: 'number', label: 'Этаж' },
                 ]}
                 onSelect={handleDialogSelect}
