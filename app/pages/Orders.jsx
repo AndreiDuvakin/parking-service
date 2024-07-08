@@ -177,6 +177,20 @@ const Orders = () => {
         setShowPlaceDialog(false);
     };
 
+    const resetForm = () => {
+        setNewOrder({
+            paitDays: '',
+            startDate: getCurrentDate(),
+            isDelay: false,
+            carId: '',
+            isElectricCar: false,
+            parkingPlaceId: '',
+            carNumber: '',
+            parkingPlaceNumber: '',
+        });
+        setEditingOrderId(null);
+    };
+
 
     function getCurrentDate() {
         const now = new Date();
@@ -300,9 +314,14 @@ const Orders = () => {
                         </div>
                     </div>
                 </div>
-                <button type="submit" className="btn btn-primary">
-                    {editingOrderId ? 'Обновить' : 'Создать'}
-                </button>
+                <div className="btn-group">
+                    <button type="submit" className="btn btn-primary">
+                        {editingOrderId ? 'Обновить' : 'Создать'}
+                    </button>
+                    <a className='btn btn-secondary' onClick={resetForm}>
+                        {editingOrderId ? 'Отменить' : 'Сбросить'}
+                    </a>
+                </div>
             </form>
             <h3 className="mt-5">Список заказов</h3>
             <table className="table table-bordered">

@@ -65,6 +65,18 @@ const Owners = () => {
         }
     };
 
+    const resetForm = () => {
+        setNewOwner({
+            firstName: '',
+            lastName: '',
+            patronymic: '',
+            phone: '',
+            email: '',
+            birthday: ''
+        });
+        setEditingOwnerId(null);
+    };
+
     const handleEdit = (owner) => {
         setNewOwner({
             firstName: owner.firstName,
@@ -162,9 +174,14 @@ const Owners = () => {
                         onChange={handleInputChange}
                     />
                 </div>
-                <button type="submit" className="btn btn-primary">
-                    {editingOwnerId ? 'Обновить' : 'Добавить'}
-                </button>
+                <div className="btn-group">
+                    <button type="submit" className="btn btn-primary">
+                        {editingOwnerId ? 'Обновить' : 'Создать'}
+                    </button>
+                    <a className='btn btn-secondary' onClick={resetForm}>
+                        {editingOwnerId ? 'Отменить' : 'Сбросить'}
+                    </a>
+                </div>
             </form>
             <h3 className="mt-5">Список владельцев автомобилей</h3>
             <table className="table table-bordered">
@@ -192,13 +209,13 @@ const Owners = () => {
                                 <div className="btn-group">
                                     <button
                                         className="btn btn-warning"
-                                        onClick={() => handleEdit(order)}
+                                        onClick={() => handleEdit(owner)}
                                     >
                                         Изменить
                                     </button>
                                     <button
                                         className="btn btn-danger"
-                                        onClick={() => handleDelete(order.id)}
+                                        onClick={() => handleDelete(owner.id)}
                                     >
                                         Удалить
                                     </button>

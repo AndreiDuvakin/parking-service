@@ -155,6 +155,22 @@ const Cars = () => {
         setShowMarkDialog(false);
     };
 
+    const resetForm = () => {
+        setNewCar({
+            carNumber: '',
+            carModelId: '',
+            carModelName: '',
+            carMarkId: '',
+            carMarkName: '',
+            carColorId: '',
+            carColorName: '',
+            carOwnerId: '',
+            carOwnerFirstName: '',
+            carOwnerLastName: ''
+        });
+        setEditingCarId(null);
+    };
+
     const handleDialogSelectModel = (selectedItem) => {
         setNewCar({
             ...newCar,
@@ -290,9 +306,14 @@ const Cars = () => {
                         </button>
                     </div>
                 </div>
-                <button type="submit" className="btn btn-primary">
-                    {editingCarId ? 'Обновить' : 'Сохранить'}
-                </button>
+                <div className="btn-group">
+                    <button type="submit" className="btn btn-primary">
+                        {editingCarId ? 'Обновить' : 'Создать'}
+                    </button>
+                    <a className='btn btn-secondary' onClick={resetForm}>
+                        {editingCarId ? 'Отменить' : 'Сбросить'}
+                    </a>
+                </div>
             </form>
             <h3 className="mt-5">Список автомобилей</h3>
             <table className="table table-bordered">
@@ -318,13 +339,13 @@ const Cars = () => {
                                 <div className="btn-group">
                                     <button
                                         className="btn btn-warning"
-                                        onClick={() => handleEdit(order)}
+                                        onClick={() => handleEdit(car)}
                                     >
                                         Изменить
                                     </button>
                                     <button
                                         className="btn btn-danger"
-                                        onClick={() => handleDelete(order.id)}
+                                        onClick={() => handleDelete(car.id)}
                                     >
                                         Удалить
                                     </button>

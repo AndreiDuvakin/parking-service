@@ -77,6 +77,17 @@ const Parkings = () => {
         }
     };
 
+    const resetForm = () => {
+        setNewParkingPlace({
+            number: '',
+            hasCharging: false,
+            isFree: true,
+            floorId: '',
+            floorNumber: ''
+        });
+        setEditingParkingPlaceId(null);
+    };
+
     const handleEdit = (parkingPlace) => {
         setNewParkingPlace({
             number: parkingPlace.number,
@@ -168,9 +179,14 @@ const Parkings = () => {
                         </div>
                     </div>
                 </div>
-                <button type="submit" className="btn btn-primary">
-                    {editingParkingPlaceId ? 'Обновить' : 'Сохранить'}
-                </button>
+                <div className="btn-group">
+                    <button type="submit" className="btn btn-primary">
+                        {editingParkingPlaceId ? 'Обновить' : 'Создать'}
+                    </button>
+                    <a className='btn btn-secondary' onClick={resetForm}>
+                        {editingParkingPlaceId ? 'Отменить' : 'Сбросить'}
+                    </a>
+                </div>
             </form>
             <h3 className="mt-5">Список парковочных мест</h3>
             <table className="table table-bordered">
@@ -194,13 +210,13 @@ const Parkings = () => {
                                 <div className="btn-group">
                                     <button
                                         className="btn btn-warning"
-                                        onClick={() => handleEdit(order)}
+                                        onClick={() => handleEdit(parkingPlace)}
                                     >
                                         Изменить
                                     </button>
                                     <button
                                         className="btn btn-danger"
-                                        onClick={() => handleDelete(order.id)}
+                                        onClick={() => handleDelete(parkingPlace.id)}
                                     >
                                         Удалить
                                     </button>
