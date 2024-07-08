@@ -22,7 +22,7 @@ const Logins = () => {
             localStorage.setItem('user', JSON.stringify(response.data));
 
             login();
-            navigate('/');
+            navigate('/orders');
         } catch (error) {
             console.error('Login failed:', error);
             setError('Неверный логин или пароль');

@@ -20,10 +20,24 @@
 
 .navbar-nav {
     margin-left: 20px;
-    /* Отступ для навигационных кнопок */
 }
 
 .nav-link {
     text-align: center;
-    /* Выравнивание по центру */
+}
+
+.nav-link.active {
+    color: #ffffff !important;
+    background-color: #007bff !important;
+    border: 1px solid #007bff;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+}
+
+.nav-item .btn-primary.active {
+    color: #ffffff !important;
+    background-color: #007bff !important;
+    border: 1px solid #007bff;
+    border-radius: 0.25rem;
 }

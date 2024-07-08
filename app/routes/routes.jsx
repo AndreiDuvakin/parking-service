@@ -1,6 +1,6 @@
 // app/routes/routes.jsx
 
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import PrivateRoute from '../components/PrivateRoute.jsx';
 import Orders from '../pages/Orders.jsx';
 import Cars from '../pages/Cars.jsx';
@@ -13,6 +13,7 @@ const RoutesComponent = () => (
     <Routes>
         <Route path="/login" element={<Login />} />
         <Route element={<PrivateRoute />}>
+            <Route path="" render={() => <Navigate to="/orders" replace />} />
             <Route path="/orders" element={<Orders />} />
             <Route path="/cars" element={<Cars />} />
             <Route path="/parkings" element={<Parkings />} />

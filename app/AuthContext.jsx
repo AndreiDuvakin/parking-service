@@ -10,7 +10,6 @@ export const useAuth = () => {
 
 export const AuthProvider = ({ children }) => {
     const [isAuthenticated, setIsAuthenticated] = useState(() => {
-        // Инициализируем состояние из localStorage, если оно существует
         const savedAuth = localStorage.getItem('isAuthenticated');
         return savedAuth === 'true';
     });
