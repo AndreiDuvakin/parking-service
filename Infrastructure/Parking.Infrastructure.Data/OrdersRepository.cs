@@ -2,7 +2,6 @@ using Microsoft.EntityFrameworkCore;
 using Parking.Domain.Core;
 using Parking.Domain.DTO;
 using Parking.Domain.Interfaces;
-using System.Diagnostics;
 
 namespace Parking.Infrastructure.Data
 {

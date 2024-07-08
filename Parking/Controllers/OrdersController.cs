@@ -80,12 +80,14 @@ namespace Parking.Controllers
             DateTime startDateUtc = orderDto.StartDate.ToUniversalTime();
 
             existingOrder.PaitDays = orderDto.PaitDays;
-            existingOrder.StartDate = orderDto.StartDate;
+            existingOrder.StartDate = startDateUtc;
             existingOrder.IsDelay = orderDto.IsDelay;
             existingOrder.Price = orderDto.Price;
             existingOrder.CarId = orderDto.CarId;
             existingOrder.StaffId = orderDto.StaffId;
             existingOrder.ParkingPlaceId = orderDto.ParkingPlaceId;
+
+            _ordersRepository.Update(existingOrder);
 
             return NoContent();
         }
