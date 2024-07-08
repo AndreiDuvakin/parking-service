@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import SelectionDialog from '../components/SelectionDialog.jsx';
 import EndDateDialog from '../components/EndDateDialog.jsx';
+import ParkingPlacesInteractiveTable from '../components/ParkingPlacesTable.jsx';
 
 const Orders = () => {
     const user = JSON.parse(localStorage.getItem('user'));
@@ -26,6 +27,7 @@ const Orders = () => {
     const [showCarDialog, setShowCarDialog] = useState(false);
     const [showPlaceDialog, setShowPlaceDialog] = useState(false);
     const [showSuccesOrderDialig, setShowSuccesOrderDialig] = useState(null);
+    const [placesByFloor, setPlacesByFloor] = useState([]);
 
     useEffect(() => {
         fetchOrders();
@@ -158,6 +160,7 @@ const Orders = () => {
 
     const handleFloorChange = (increment) => {
         setCurrentFloorIndex(prevIndex => {
+            console.log(prevIndex);
             let newIndex = prevIndex + increment;
             if (newIndex >= floors.length) {
                 newIndex = 0;
@@ -189,6 +192,14 @@ const Orders = () => {
             parkingPlaceNumber: '',
         });
         setEditingOrderId(null);
+    };
+
+    const getParkingPlacesByFloor = () => {
+        setPlacesByFloor(
+            parkingPlaces.filter(place =>
+                place.floorId == floors[currentFloorIndex].id
+            )
+        );
     };
 
 
@@ -293,7 +304,10 @@ const Orders = () => {
                 </div>
                 <div className="mt-3 d-flex align-items-center mb-3">
                     <div className="col-4">
-                        <a className="btn btn-link" onClick={() => handleFloorChange(-1)}>
+                        <a className="btn btn-link" onClick={() => {
+                            handleFloorChange(-1);
+                            getParkingPlacesByFloor();
+                        }}>
                             <FontAwesomeIcon icon={faChevronLeft} />
                         </a>
                     </div>
@@ -301,7 +315,10 @@ const Orders = () => {
                         <span>{floors.length > 0 && floors[currentFloorIndex].number} этаж</span>
                     </div>
                     <div className="col-4 text-right">
-                        <a className="btn btn-link" onClick={() => handleFloorChange(1)}>
+                        <a className="btn btn-link" onClick={() => {
+                            handleFloorChange(1)
+                            getParkingPlacesByFloor();
+                        }}>
                             <FontAwesomeIcon icon={faChevronRight} />
                         </a>
                     </div>
@@ -310,7 +327,9 @@ const Orders = () => {
                     <div className="floor-plan">
                         <h4 className="floor-plan-header">Схема этажа</h4>
                         <div className="floor-plan-container" style={{ maxHeight: '600px', overflowY: 'auto', backgroundColor: '#f2f2f2', padding: '10px' }}>
-                            {/* Здесь будет ваша интерактивная схема этажа в будущем */}
+                            <ParkingPlacesInteractiveTable
+                                parkingPlaces={placesByFloor}
+                            />
                         </div>
                     </div>
                 </div>
