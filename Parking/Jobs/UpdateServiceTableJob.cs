@@ -1,5 +1,7 @@
-﻿using Npgsql;
+﻿using Microsoft.Extensions.Configuration;
+using Npgsql;
 using Quartz;
+using System.Threading.Tasks;
 
 namespace Parking.Jobs
 {
@@ -23,8 +25,9 @@ namespace Parking.Jobs
                 string query = @"
                     UPDATE ""Orders""
                     SET ""IsDelay"" = CASE
-                        WHEN ""StartDate"" + INTERVAL '1 day' * ""PaitDays"" < current_timestamp THEN true
-                        ELSE false
+                        WHEN ""EndDate"" IS NOT NULL AND ""EndDate"" <= (""StartDate"" + INTERVAL '1 day' * ""PaitDays"") THEN false
+                        WHEN ""EndDate"" IS NULL AND (""StartDate"" + INTERVAL '1 day' * ""PaitDays"") >= current_timestamp THEN false
+                        ELSE true
                     END";
 
                 using (var command = new NpgsqlCommand(query, connection))
