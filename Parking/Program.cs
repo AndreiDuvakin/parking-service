@@ -59,7 +59,7 @@ builder.Services.AddQuartz(q =>
         .ForJob(updateParkingPlacesJobKey)
         .WithIdentity("UpdateParkingPlacesJob-trigger")
         .WithSimpleSchedule(x => x
-            .WithIntervalInSeconds(15)
+            .WithIntervalInSeconds(10)
             .RepeatForever())
         .StartNow()); 
     
@@ -70,7 +70,7 @@ builder.Services.AddQuartz(q =>
         .ForJob(updateParkingCountsJobKey)
         .WithIdentity("UpdateParkingCountsJob-trigger")
         .WithSimpleSchedule(x => x
-            .WithIntervalInSeconds(15)
+            .WithIntervalInSeconds(10)
             .RepeatForever())
         .StartNow());
 });
