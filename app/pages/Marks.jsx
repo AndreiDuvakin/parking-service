@@ -9,6 +9,12 @@ const Marks = () => {
 
     useEffect(() => {
         fetchMarks();
+
+        const interval = setInterval(() => {
+            fetchMarks();
+        }, 10000);
+
+        return () => clearInterval(interval);
     }, []);
 
     const fetchMarks = async () => {

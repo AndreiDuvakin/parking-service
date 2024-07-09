@@ -8,6 +8,12 @@ const Floors = () => {
 
     useEffect(() => {
         fetchFloors();
+
+        const interval = setInterval(() => {
+            fetchFloors();
+        }, 10000);
+
+        return () => clearInterval(interval);
     }, []);
 
     const fetchFloors = async () => {

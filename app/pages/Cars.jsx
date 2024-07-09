@@ -32,6 +32,16 @@ const Cars = () => {
         fetchMarks();
         fetchColors();
         fetchOwners();
+
+        const interval = setInterval(() => {
+            fetchCars();
+            fetchModels();
+            fetchMarks();
+            fetchColors();
+            fetchOwners();
+        }, 10000);
+
+        return () => clearInterval(interval);
     }, []);
 
     const fetchCars = async () => {

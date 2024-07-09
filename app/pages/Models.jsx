@@ -17,6 +17,13 @@ const Models = () => {
     useEffect(() => {
         fetchModels();
         fetchMarks();
+
+        const interval = setInterval(() => {
+            fetchModels();
+            fetchMarks();
+        }, 10000);
+
+        return () => clearInterval(interval);
     }, []);
 
     const fetchModels = async () => {

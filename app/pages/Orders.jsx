@@ -379,7 +379,7 @@ const Orders = () => {
                             <td>{order.parkingPlaceNumber}</td>
                             <td>
                                 <div className="btn-group">
-                                    {!order.isDelay && order.endDate.split('T')[0] == '0001-01-01' &&
+                                    {!order.isDelay && (order.endDate.split('T')[0] == '0001-01-01' || !order.endDate) &&
                                         <button
                                             className="btn btn-warning"
                                             onClick={() => handleEdit(order)}

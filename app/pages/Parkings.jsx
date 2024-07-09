@@ -18,6 +18,13 @@ const Parkings = () => {
     useEffect(() => {
         fetchParkingPlaces();
         fetchFloors();
+
+        const interval = setInterval(() => {
+            fetchParkingPlaces();
+            fetchFloors();
+        }, 10000);
+
+        return () => clearInterval(interval);
     }, []);
 
     const fetchParkingPlaces = async () => {

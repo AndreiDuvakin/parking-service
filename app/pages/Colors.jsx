@@ -10,6 +10,12 @@ const Colors = () => {
 
     useEffect(() => {
         fetchColors();
+
+        const interval = setInterval(() => {
+            fetchColors();
+        }, 10000);
+
+        return () => clearInterval(interval);
     }, []);
 
     const fetchColors = async () => {

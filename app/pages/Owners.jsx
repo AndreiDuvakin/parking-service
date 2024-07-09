@@ -15,6 +15,12 @@ const Owners = () => {
 
     useEffect(() => {
         fetchOwners();
+
+        const interval = setInterval(() => {
+            fetchOwners();
+        }, 10000);
+
+        return () => clearInterval(interval);
     }, []);
 
     const fetchOwners = async () => {
