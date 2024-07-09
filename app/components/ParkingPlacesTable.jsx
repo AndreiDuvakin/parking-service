@@ -1,58 +1,60 @@
 import React from 'react';
+import './ParkingPlacesTable.css';
 
 const ParkingPlacesInteractiveTable = ({ parkingPlaces }) => {
-    const createTable = () => {
-        const rows = [];
-        const colsPerSection = 8;
-        const totalCols = Math.floor(parkingPlaces.length / 6);
-        const emptyCell = <td className="empty-cell"></td>;
-
-        let currentIndex = 0;
+    const createTables = () => {
+        const tables = [];
         const totalSpaces = parkingPlaces.length;
+        let currentIndex = 0;
+        console.log(parkingPlaces);
 
-        // генерация строк таблицы
         while (currentIndex < totalSpaces) {
-            // верхняя пустая строка
-            rows.push(
-                <tr key={`empty-top-${currentIndex}`}>
-                    {Array(totalCols).fill(emptyCell)}
-                </tr>
-            );
+            const rows = [];
 
-            // строки с парковочными местами
-            for (let row = 0; row < 5; row++) {
-                const cols = [emptyCell];
-                for (let col = 0; col < colsPerSection; col++) {
-                    if (currentIndex < totalSpaces) {
-                        cols.push(
-                            <td key={`space-${currentIndex}`} className="parking-space">
-                                {parkingPlaces[currentIndex].number}
-                            </td>
-                        );
-                        currentIndex++;
-                    } else {
-                        cols.push(emptyCell);
-                    }
+            for (let i = 0; i < 6; i++) {
+                const cols = [];
+
+                // Первый столбец с парковочным местом (если есть)
+                if (currentIndex < totalSpaces) {
+                    cols.push(
+                        <td key={parkingPlaces[currentIndex].id} className="parking-space cell">
+                            {parkingPlaces[currentIndex].number}
+                        </td>
+                    );
+                    currentIndex++;
+                } else {
+                    cols.push(<td key={`empty-middle-${currentIndex}-${i}`} className="empty-cell cell"> </td>);
                 }
-                cols.push(emptyCell);
-                rows.push(<tr key={`row-${currentIndex}-${row}`}>{cols}</tr>);
+
+                // Второй столбец с парковочным местом (если есть)
+                if (currentIndex < totalSpaces) {
+                    cols.push(
+                        <td key={parkingPlaces[currentIndex].id} className="parking-space cell">
+                            {parkingPlaces[currentIndex].number}
+                        </td>
+                    );
+                    currentIndex++;
+                } else {
+                    cols.push(<td key={`empty-right-${currentIndex}-${i}`} className="empty-cell cell"> </td>);
+                }
+
+                rows.push(<tr key={`row-${currentIndex}-${i}`}>{cols}</tr>);
             }
 
-            // нижняя пустая строка
-            rows.push(
-                <tr key={`empty-bottom-${currentIndex}`}>
-                    {Array(totalCols).fill(emptyCell)}
-                </tr>
+            tables.push(
+                <table key={`table-${currentIndex}`} className="table">
+                    <tbody>{rows}</tbody>
+                </table>
             );
         }
 
-        return rows;
+        return tables;
     };
 
     return (
-        <table className="table">
-            <tbody>{createTable()}</tbody>
-        </table>
+        <div className="table-container">
+            {createTables()}
+        </div>
     );
 };
 

@@ -5,6 +5,7 @@ import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons
 import SelectionDialog from '../components/SelectionDialog.jsx';
 import EndDateDialog from '../components/EndDateDialog.jsx';
 import ParkingPlacesInteractiveTable from '../components/ParkingPlacesTable.jsx';
+import './Orders.css';
 
 const Orders = () => {
     const user = JSON.parse(localStorage.getItem('user'));
@@ -28,6 +29,7 @@ const Orders = () => {
     const [showPlaceDialog, setShowPlaceDialog] = useState(false);
     const [showSuccesOrderDialig, setShowSuccesOrderDialig] = useState(null);
     const [placesByFloor, setPlacesByFloor] = useState([]);
+    const [loading, setLoading] = useState(true); // Флаг загрузки данных
 
     useEffect(() => {
         fetchOrders();
@@ -35,6 +37,10 @@ const Orders = () => {
         fetchParkingPlaces();
         fetchFloors();
     }, []);
+
+    useEffect(() => {
+        getParkingPlacesByFloor();
+    }, [currentFloorIndex, parkingPlaces]);
 
     const fetchOrders = async () => {
         try {
@@ -160,7 +166,6 @@ const Orders = () => {
 
     const handleFloorChange = (increment) => {
         setCurrentFloorIndex(prevIndex => {
-            console.log(prevIndex);
             let newIndex = prevIndex + increment;
             if (newIndex >= floors.length) {
                 newIndex = 0;
@@ -194,14 +199,19 @@ const Orders = () => {
         setEditingOrderId(null);
     };
 
-    const getParkingPlacesByFloor = () => {
-        setPlacesByFloor(
-            parkingPlaces.filter(place =>
-                place.floorId == floors[currentFloorIndex].id
-            )
-        );
+    const getParkingPlacesByFloor = async () => {
+        setLoading(true);
+        try {
+            const places = parkingPlaces.filter(place =>
+                place.floorId === floors[currentFloorIndex].id
+            );
+            console.log(places, currentFloorIndex, floors[currentFloorIndex]);
+            setPlacesByFloor(places);
+        } catch (error) {
+        } finally {
+            setLoading(false);
+        }
     };
-
 
     function getCurrentDate() {
         const now = new Date();
@@ -304,10 +314,7 @@ const Orders = () => {
                 </div>
                 <div className="mt-3 d-flex align-items-center mb-3">
                     <div className="col-4">
-                        <a className="btn btn-link" onClick={() => {
-                            handleFloorChange(-1);
-                            getParkingPlacesByFloor();
-                        }}>
+                        <a className="btn btn-link" onClick={() => handleFloorChange(-1)}>
                             <FontAwesomeIcon icon={faChevronLeft} />
                         </a>
                     </div>
@@ -315,10 +322,7 @@ const Orders = () => {
                         <span>{floors.length > 0 && floors[currentFloorIndex].number} этаж</span>
                     </div>
                     <div className="col-4 text-right">
-                        <a className="btn btn-link" onClick={() => {
-                            handleFloorChange(1)
-                            getParkingPlacesByFloor();
-                        }}>
+                        <a className="btn btn-link" onClick={() => handleFloorChange(1)}>
                             <FontAwesomeIcon icon={faChevronRight} />
                         </a>
                     </div>
@@ -327,9 +331,13 @@ const Orders = () => {
                     <div className="floor-plan">
                         <h4 className="floor-plan-header">Схема этажа</h4>
                         <div className="floor-plan-container" style={{ maxHeight: '600px', overflowY: 'auto', backgroundColor: '#f2f2f2', padding: '10px' }}>
-                            <ParkingPlacesInteractiveTable
-                                parkingPlaces={placesByFloor}
-                            />
+                            {loading ? (
+                                <p>Загрузка...</p>
+                            ) : (
+                                <ParkingPlacesInteractiveTable
+                                    parkingPlaces={placesByFloor}
+                                />
+                            )}
                         </div>
                     </div>
                 </div>

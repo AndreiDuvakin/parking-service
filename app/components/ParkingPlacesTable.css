@@ -1,0 +1,21 @@
+.table-container {
+    display: flex;
+    flex-wrap: nowrap;
+    max-height: 600px;
+    overflow-x: auto;
+    background-color: #f2f2f2;
+    padding: 10px;
+}
+
+.table {
+    margin: 5px;
+    border-collapse: collapse;
+}
+
+.empty-cell,
+.parking-space {
+    width: 50px;
+    height: 50px;
+    background-color: transparent !important;
+    border: 1px solid #ddd;
+}
