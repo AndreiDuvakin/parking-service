@@ -69,6 +69,10 @@ function Header() {
             <li className="nav-item"><NavLink exact={"false"} className="nav-link" to="/owners" activeclassname="active">Клиенты</NavLink></li>
             <li className="nav-item"><NavLink exact={"false"} className="nav-link" to="/cars" activeclassname="active">Авто</NavLink></li>
             <li className="nav-item"><NavLink exact={"false"} className="nav-link" to="/parkings" activeclassname="active">Парковки</NavLink></li>
+            <li className="nav-item"><NavLink exact={"false"} className="nav-link" to="/colors" activeclassname="active">Цвета</NavLink></li>
+            <li className="nav-item"><NavLink exact={"false"} className="nav-link" to="/floors" activeclassname="active">Этажи</NavLink></li>
+            <li className="nav-item"><NavLink exact={"false"} className="nav-link" to="/marks" activeclassname="active">Марки</NavLink></li>
+            <li className="nav-item"><NavLink exact={"false"} className="nav-link" to="/models" activeclassname="active">Модели</NavLink></li>
           </ul>
           <div className="d-flex align-items-center ml-auto">
             {isAuthenticated ? (

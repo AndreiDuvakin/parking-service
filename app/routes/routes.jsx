@@ -8,6 +8,10 @@ import Login from '../pages/Login.jsx';
 import Parkings from '../pages/Parkings.jsx';
 import React from 'react';
 import Owners from '../pages/Owners.jsx';
+import Colors from '../pages/Colors.jsx';
+import Floors from '../pages/Floors.jsx';
+import Marks from '../pages/Marks.jsx';
+import Models from '../pages/Models.jsx';
 
 const RoutesComponent = () => (
     <Routes>
@@ -18,6 +22,10 @@ const RoutesComponent = () => (
             <Route path="/cars" element={<Cars />} />
             <Route path="/parkings" element={<Parkings />} />
             <Route path="/owners" element={<Owners />} />
+            <Route path="/colors" element={<Colors />} />
+            <Route path="/floors" element={<Floors />} />
+            <Route path="/marks" element={<Marks />} />
+            <Route path="/models" element={<Models />} />
         </Route>
     </Routes>
 );

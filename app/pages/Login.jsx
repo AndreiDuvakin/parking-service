@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../AuthContext.jsx'; // Adjust the path accordingly
+import { useAuth } from '../AuthContext.jsx';
 
 const Logins = () => {
     const [username, setUsername] = useState('');
