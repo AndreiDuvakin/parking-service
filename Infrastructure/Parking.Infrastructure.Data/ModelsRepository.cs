@@ -48,6 +48,7 @@ namespace Parking.Infrastructure.Data
                     Year = model.Year,
                     MarkId = model.MarkId,
                     MarkName = model.Mark.Name,
+                    IsElectric = model.IsElectric,
                 });
         }
     }
