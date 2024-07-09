@@ -50,6 +50,7 @@ namespace Parking.Infrastructure.Data
                     Id = order.Id,
                     PaitDays = order.PaitDays,
                     StartDate = order.StartDate,
+                    EndDate = (DateTime)(order.EndDate == null ? new DateTime() : order.EndDate),
                     IsDelay = order.IsDelay,
                     Price = order.Price,
                     CarId = order.CarId,

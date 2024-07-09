@@ -5,6 +5,7 @@ namespace Parking.Domain.DTO
         public int Id { get; set; }
         public int PaitDays { get; set; }
         public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
         public bool IsDelay { get; set; }
         public float Price { get; set; }
         public int CarId { get; set; }
@@ -22,6 +23,7 @@ namespace Parking.Domain.DTO
     {
         public int PaitDays { get; set; }
         public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
         public bool IsDelay { get; set; }
         public float Price { get; set; }
         public int CarId { get; set; }

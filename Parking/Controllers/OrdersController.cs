@@ -46,6 +46,7 @@ namespace Parking.Controllers
                 return BadRequest();
             }
             DateTime startDateUtc = orderDto.StartDate.ToUniversalTime();
+            DateTime endDateUtc = orderDto.EndDate.ToUniversalTime();
 
 
             Order order = new Order
@@ -56,7 +57,8 @@ namespace Parking.Controllers
                 Price = orderDto.Price,
                 CarId = orderDto.CarId,
                 StaffId = orderDto.StaffId,
-                ParkingPlaceId = orderDto.ParkingPlaceId
+                ParkingPlaceId = orderDto.ParkingPlaceId,
+                EndDate = endDateUtc
             };
 
             _ordersRepository.Add(order);
@@ -78,8 +80,12 @@ namespace Parking.Controllers
                 return NotFound();
             }
             DateTime startDateUtc = orderDto.StartDate.ToUniversalTime();
+          
+            DateTime endDateUtc = orderDto.EndDate.ToUniversalTime();
+            existingOrder.EndDate = endDateUtc;
 
             existingOrder.PaitDays = orderDto.PaitDays;
+            existingOrder.StartDate = startDateUtc;
             existingOrder.StartDate = startDateUtc;
             existingOrder.IsDelay = orderDto.IsDelay;
             existingOrder.Price = orderDto.Price;
