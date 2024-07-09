@@ -96,8 +96,6 @@ const Models = () => {
         setShowMarkDialog(false);
     };
 
-    const filteredModels = models.filter(model => model.markId === parseInt(newModel.markId));
-
     return (
         <div className="container mt-4">
             <h3>Модели автомобилей</h3>
