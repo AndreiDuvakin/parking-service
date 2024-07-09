@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Parking.Domain.Core;
 using Parking.Domain.Interfaces;
+using Parking.Domain.DTO;
 
 namespace Parking.Controllers
 {
@@ -37,22 +38,27 @@ namespace Parking.Controllers
 
         // POST: api/floors
         [HttpPost]
-        public IActionResult CreateFloor([FromBody] Floor floor)
+        public IActionResult CreateFloor([FromBody] FloorCreateDto floor)
         {
             if (floor == null)
             {
                 return BadRequest();
             }
 
-            _floorsRepository.Add(floor);
-            return CreatedAtAction(nameof(GetFloorById), new { id = floor.Id }, floor);
+            Floor newFloor = new Floor()
+            {
+                Number = floor.Number,
+            };
+
+            _floorsRepository.Add(newFloor);
+            return CreatedAtAction(nameof(GetFloorById), new { id = newFloor.Id }, floor);
         }
 
         // PUT: api/floors/{id}
         [HttpPut("{id}")]
-        public IActionResult UpdateFloor(int id, [FromBody] Floor floor)
+        public IActionResult UpdateFloor(int id, [FromBody] FloorUpdateDto floor)
         {
-            if (floor == null || floor.Id != id)
+            if (floor == null)
             {
                 return BadRequest();
             }
@@ -64,7 +70,6 @@ namespace Parking.Controllers
             }
 
             existingFloor.Number = floor.Number;
-            existingFloor.FreeCount = floor.FreeCount;
 
             _floorsRepository.Update(existingFloor);
             return NoContent();

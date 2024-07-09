@@ -14,4 +14,10 @@ namespace Parking.Domain.DTO
         }
     }
 
+    public class FloorSimpleDto
+    {
+        public string Number { get; set; }
+    }
+    public class  FloorCreateDto : FloorSimpleDto;
+    public class FloorUpdateDto : FloorSimpleDto;
 }
