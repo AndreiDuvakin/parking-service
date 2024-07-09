@@ -1,7 +1,7 @@
 import React from 'react';
 import './ParkingPlacesTable.css';
 
-const ParkingPlacesInteractiveTable = ({ parkingPlaces, onSelectItem, selectedPlace }) => {
+const ParkingPlacesInteractiveTable = ({ parkingPlaces, onSelectItem, selectedPlaceId }) => {
     const createTables = () => {
         const sortedParkingPlaces = [...parkingPlaces].sort((a, b) => a.number - b.number);
 
@@ -17,12 +17,16 @@ const ParkingPlacesInteractiveTable = ({ parkingPlaces, onSelectItem, selectedPl
 
                 if (currentIndex < totalSpaces) {
                     const parkingPlace = sortedParkingPlaces[currentIndex];
+                    const isOccupied = !parkingPlace.isFree;
+                    const isSelected = selectedPlaceId && selectedPlaceId === parkingPlace.id;
+
                     cols.push(
                         <td
                             key={parkingPlace.id}
-                            className={'parking-space cell'}
+                            className={`parking-space cell`}
+                            onClick={!isOccupied ? () => onSelectItem(parkingPlace) : undefined}
                         >
-                            <div onClick={() => onSelectItem(parkingPlace)} className={`parking-space-content ${!parkingPlace.isFree ? 'occupied' : ''}`}>
+                            <div className={`parking-space-content ${isOccupied ? 'occupied' : ''} ${isSelected ? 'selected' : ''}`}>
                                 {parkingPlace.number}
                             </div>
                         </td>
@@ -34,12 +38,16 @@ const ParkingPlacesInteractiveTable = ({ parkingPlaces, onSelectItem, selectedPl
 
                 if (currentIndex < totalSpaces) {
                     const parkingPlace = sortedParkingPlaces[currentIndex];
+                    const isOccupied = !parkingPlace.isFree;
+                    const isSelected = selectedPlaceId && selectedPlaceId === parkingPlace.id;
+
                     cols.push(
                         <td
                             key={parkingPlace.id}
                             className={`parking-space cell`}
+                            onClick={!isOccupied ? () => onSelectItem(parkingPlace) : undefined}
                         >
-                            <div onClick={() => onSelectItem(parkingPlace)} className={`parking-space-content  ${!parkingPlace.isFree ? 'occupied' : ''}`}>
+                            <div className={`parking-space-content ${isOccupied ? 'occupied' : ''} ${isSelected ? 'selected' : ''}`}>
                                 {parkingPlace.number}
                             </div>
                         </td>

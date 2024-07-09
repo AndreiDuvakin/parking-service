@@ -38,4 +38,14 @@
 .occupied {
     background-color: #5a5a5a !important;
     color: white;
+    cursor: not-allowed;
+}
+
+.selected {
+    background-color: #0d1d3a !important;
+    color: white;
+}
+
+.parking-space {
+    cursor:pointer;
 }

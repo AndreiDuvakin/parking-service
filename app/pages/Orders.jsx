@@ -30,7 +30,6 @@ const Orders = () => {
     const [showSuccesOrderDialig, setShowSuccesOrderDialig] = useState(null);
     const [placesByFloor, setPlacesByFloor] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [selectedPlace, setSelectedPlace] = useState(null);
 
     useEffect(() => {
         fetchOrders();
@@ -132,18 +131,22 @@ const Orders = () => {
 
     const handleEdit = (order) => {
         const selectedCar = cars.find(car => car.id === order.carId);
+        const selectedFloorId = parkingPlaces.find(place => place.id === order.parkingPlaceId).floorId;
+        const floorIndex = floors.indexOf(floors.find(floor => floor.id === selectedFloorId));
+        setCurrentFloorIndex(floorIndex);
+
         setNewOrder({
             paitDays: order.paitDays,
             startDate: order.startDate.split('T')[0],
             isDelay: order.isDelay,
             carId: order.carId.toString(),
             isElectricCar: selectedCar ? selectedCar.isElectric : false,
-            parkingPlaceId: order.parkingPlaceId.toString(),
+            parkingPlaceId: order.parkingPlaceId,
             parkingPlaceNumber: order.parkingPlaceNumber,
             carNumber: order.carNumber
         });
         setEditingOrderId(order.id);
-    }
+    };
 
     const handleDelete = async (orderId) => {
         try {
@@ -199,6 +202,7 @@ const Orders = () => {
     };
 
     const getParkingPlacesByFloor = async () => {
+        console.log(11111);
         setLoading(true);
         try {
             const places = parkingPlaces.filter(place =>
@@ -212,7 +216,11 @@ const Orders = () => {
     };
 
     const onSelectItem = (selectedItem) => {
-        console.log(selectedItem);
+        setNewOrder({
+            ...newOrder,
+            parkingPlaceId: selectedItem.id,
+            parkingPlaceNumber: selectedItem.number
+        })
     };
 
     function getCurrentDate() {
@@ -293,58 +301,40 @@ const Orders = () => {
                     </div>
                 </div>
 
-                <div className="input-group mb-3">
-                    <input
-                        type="text"
-                        className="form-control"
-                        id="markId"
-                        name="markId"
-                        placeholder="Выберите парковочное место"
-                        value={newOrder.parkingPlaceNumber}
-                        readOnly
-                        onClick={() => setShowPlaceDialog(true)}
-                    />
-                    <div className="input-group-append">
-                        <button
-                            type="button"
-                            className="btn btn-outline-secondary"
-                            onClick={() => setShowPlaceDialog(true)}
-                        >
-                            Выбрать
-                        </button>
+                {
+                    newOrder.carId &&
+                    <div className="mt-3 d-flex align-items-center mb-3">
+                        <div className="col-4">
+                            <a className="btn btn-link" onClick={() => handleFloorChange(-1)}>
+                                <FontAwesomeIcon icon={faChevronLeft} />
+                            </a>
+                        </div>
+                        <div className="col-4 text-center">
+                            <span className="fs-5">{floors.length > 0 && floors[currentFloorIndex].number} этаж</span>
+                        </div>
+                        <div className="col-4 text-right">
+                            <a className="btn btn-link" onClick={() => handleFloorChange(1)}>
+                                <FontAwesomeIcon icon={faChevronRight} />
+                            </a>
+                        </div>
                     </div>
-                </div>
-                <div className="mt-3 d-flex align-items-center mb-3">
-                    <div className="col-4">
-                        <a className="btn btn-link" onClick={() => handleFloorChange(-1)}>
-                            <FontAwesomeIcon icon={faChevronLeft} />
-                        </a>
-                    </div>
-                    <div className="col-4 text-center">
-                        <span>{floors.length > 0 && floors[currentFloorIndex].number} этаж</span>
-                    </div>
-                    <div className="col-4 text-right">
-                        <a className="btn btn-link" onClick={() => handleFloorChange(1)}>
-                            <FontAwesomeIcon icon={faChevronRight} />
-                        </a>
-                    </div>
-                </div>
-                <div className="mt-4 mb-3">
-                    <div className="floor-plan">
-                        <h4 className="floor-plan-header">Схема этажа</h4>
-                        <div className="floor-plan-container" style={{ maxHeight: '600px', overflowY: 'auto', backgroundColor: '#f2f2f2', padding: '10px' }}>
-                            {loading ? (
-                                <p>Загрузка...</p>
-                            ) : (
+                }
+
+                {
+                    newOrder.carId &&
+                    <div className="mt-4 mb-3">
+                        <div className="floor-plan">
+                            <div className="floor-plan-container" style={{ maxHeight: '600px', overflowY: 'auto', backgroundColor: '#f2f2f2', padding: '10px' }}>
                                 <ParkingPlacesInteractiveTable
                                     parkingPlaces={placesByFloor}
                                     onSelectItem={onSelectItem}
-                                    selectedPlace={selectedPlace}
+                                    selectedPlaceId={newOrder.parkingPlaceId}
                                 />
-                            )}
+
+                            </div>
                         </div>
                     </div>
-                </div>
+                }
                 <div className="btn-group">
                     <button type="submit" className="btn btn-primary">
                         {editingOrderId ? 'Обновить' : 'Создать'}
