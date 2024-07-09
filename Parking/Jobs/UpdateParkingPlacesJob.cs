@@ -23,13 +23,16 @@ namespace Parking.Jobs
                 await connection.OpenAsync();
 
                 string query = @"
+                    WITH orders_table AS (
+                    SELECT ""o"".""ParkingPlaceId"" 
+                    FROM ""Orders"" ""o""
+                    WHERE ""o"".""EndDate"" = '-infinity' AND ""o"".""IsDelay"" = false
+                    )
                     UPDATE ""ParkingPlaces""
-                    SET ""IsFree"" = CASE
-                        WHEN (o.""EndDate"" IS NULL) AND (o.""IsDelay"" = false) THEN false
-                        ELSE true
-                    END
-                    FROM ""Orders"" o
-                    WHERE ""ParkingPlaces"".""Id"" = o.""ParkingPlaceId"";";
+                    SET ""IsFree"" = CASE 
+                        WHEN ""ParkingPlaces"".""Id"" IN (SELECT ""ParkingPlaceId"" FROM orders_table) THEN false 
+                        ELSE true 
+                    END;";
 
                 using (var command = new NpgsqlCommand(query, connection))
                 {
