@@ -11,4 +11,12 @@ namespace Parking.Domain.DTO
             ModelIds = new List<int>();
         }
     }
+
+    public class MarkSimpleDto
+    {
+        public string Name { get; set; }
+    }
+
+    public class MarkCreateDto : MarkSimpleDto;
+    public class MarkUpdateDto : MarkSimpleDto;
 }

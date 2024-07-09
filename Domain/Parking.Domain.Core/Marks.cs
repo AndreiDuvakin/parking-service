@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 
 namespace Parking.Domain.Core
@@ -10,6 +11,7 @@ namespace Parking.Domain.Core
         [Required]
         public string Name { get; set; }
 
+        [JsonIgnore]
         public ICollection<Model> Models { get; set; }
 
     }

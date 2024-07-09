@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Parking.Domain.Core;
 using Parking.Domain.Interfaces;
+using Parking.Domain.DTO;
 
 namespace Parking.Controllers
 {
@@ -37,22 +38,27 @@ namespace Parking.Controllers
 
         // POST: api/marks
         [HttpPost]
-        public IActionResult CreateMark([FromBody] Mark mark)
+        public IActionResult CreateMark([FromBody] MarkCreateDto mark)
         {
             if (mark == null)
             {
                 return BadRequest();
             }
 
-            _marksRepository.Add(mark);
-            return CreatedAtAction(nameof(GetMarkById), new { id = mark.Id }, mark);
+            Mark newMark = new Mark()
+            {
+                Name = mark.Name,
+            };
+
+            _marksRepository.Add(newMark);
+            return CreatedAtAction(nameof(GetMarkById), new { id = newMark.Id }, mark);
         }
 
         // PUT: api/marks/{id}
         [HttpPut("{id}")]
-        public IActionResult UpdateMark(int id, [FromBody] Mark mark)
+        public IActionResult UpdateMark(int id, [FromBody] MarkUpdateDto mark)
         {
-            if (mark == null || mark.Id != id)
+            if (mark == null)
             {
                 return BadRequest();
             }
