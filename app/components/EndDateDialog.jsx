@@ -14,10 +14,7 @@ const EndDateDialog = ({ order, onSave, onClose }) => {
 
     function getDefaultEndDate() {
         if (!order) return '';
-
-        const startDate = new Date(order.startDate);
-        const defaultEndDate = new Date(startDate.setDate(startDate.getDate() + order.paitDays));
-        return defaultEndDate.toISOString().split('T')[0];
+        return order.startDate.split('T')[0]
     }
 
     const handleSave = () => {
@@ -49,6 +46,9 @@ const EndDateDialog = ({ order, onSave, onClose }) => {
     };
 
     if (!order) return null;
+    
+    const currentDate = new Date().toISOString().split('T')[0];
+    const minDate = order.startDate.split('T')[0];
 
     return (
         <>
@@ -71,6 +71,8 @@ const EndDateDialog = ({ order, onSave, onClose }) => {
                                     className="form-control"
                                     value={endDate}
                                     onChange={handleDateChange}
+                                    max={currentDate}
+                                    min={minDate}
                                 />
                             </div>
                             <div className={alertClass} role="alert">

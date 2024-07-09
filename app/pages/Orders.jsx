@@ -143,7 +143,8 @@ const Orders = () => {
             isElectricCar: selectedCar ? selectedCar.isElectric : false,
             parkingPlaceId: order.parkingPlaceId,
             parkingPlaceNumber: order.parkingPlaceNumber,
-            carNumber: order.carNumber
+            carNumber: order.carNumber,
+            endDate: order.endDate
         });
         setEditingOrderId(order.id);
     };
@@ -202,7 +203,6 @@ const Orders = () => {
     };
 
     const getParkingPlacesByFloor = async () => {
-        console.log(11111);
         setLoading(true);
         try {
             const places = parkingPlaces.filter(place =>
@@ -302,7 +302,7 @@ const Orders = () => {
                 </div>
 
                 {
-                    newOrder.carId &&
+                    newOrder.carId && (!newOrder.endDate || newOrder.endDate.split('T')[0] == '0001-01-01') &&
                     <div className="mt-3 d-flex align-items-center mb-3">
                         <div className="col-4">
                             <a className="btn btn-link" onClick={() => handleFloorChange(-1)}>
@@ -321,7 +321,7 @@ const Orders = () => {
                 }
 
                 {
-                    newOrder.carId &&
+                    newOrder.carId && (!newOrder.endDate || newOrder.endDate.split('T')[0] == '0001-01-01') &&
                     <div className="mt-4 mb-3">
                         <div className="floor-plan">
                             <div className="floor-plan-container" style={{ maxHeight: '600px', overflowY: 'auto', backgroundColor: '#f2f2f2', padding: '10px' }}>
@@ -370,12 +370,14 @@ const Orders = () => {
                             <td>{order.parkingPlaceNumber}</td>
                             <td>
                                 <div className="btn-group">
-                                    <button
-                                        className="btn btn-warning"
-                                        onClick={() => handleEdit(order)}
-                                    >
-                                        Изменить
-                                    </button>
+                                    {!order.isDelay && order.endDate.split('T')[0] == '0001-01-01' &&
+                                        <button
+                                            className="btn btn-warning"
+                                            onClick={() => handleEdit(order)}
+                                        >
+                                            Изменить
+                                        </button>
+                                    }
                                     <button
                                         className="btn btn-danger"
                                         onClick={() => handleDelete(order.id)}
