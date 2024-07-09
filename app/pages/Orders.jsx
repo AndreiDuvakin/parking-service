@@ -42,11 +42,7 @@ const Orders = () => {
             fetchCars();
             fetchParkingPlaces();
             fetchFloors();
-                
-            useEffect(() => {
-                getParkingPlacesByFloor();
-            }, [currentFloorIndex, parkingPlaces]);
-        }, 10000); 
+        }, 10000);
 
         return () => clearInterval(interval);
     }, []);
