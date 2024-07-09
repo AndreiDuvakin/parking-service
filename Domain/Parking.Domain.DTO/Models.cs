@@ -16,4 +16,14 @@ namespace Parking.Domain.DTO
             CarIds = new List<int>();
         }
     }
+    public class ModelSimpleDto
+    {
+        public string Name { get; set; }
+        public int Year { get; set; }
+        public bool IsElectric { get; set; }
+        public int MarkId { get; set; }
+    }
+
+    public class ModelCreateDto : ModelSimpleDto;
+    public class ModelUpdateDto : ModelSimpleDto;
 }

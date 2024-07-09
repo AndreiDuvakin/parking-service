@@ -51,7 +51,7 @@ namespace Parking.Controllers
             };
 
             _floorsRepository.Add(newFloor);
-            return CreatedAtAction(nameof(GetFloorById), new { id = newFloor.Id }, floor);
+            return CreatedAtAction(nameof(GetFloorById), new { id = newFloor.Id }, newFloor);
         }
 
         // PUT: api/floors/{id}

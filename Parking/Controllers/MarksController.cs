@@ -51,7 +51,7 @@ namespace Parking.Controllers
             };
 
             _marksRepository.Add(newMark);
-            return CreatedAtAction(nameof(GetMarkById), new { id = newMark.Id }, mark);
+            return CreatedAtAction(nameof(GetMarkById), new { id = newMark.Id }, newMark);
         }
 
         // PUT: api/marks/{id}

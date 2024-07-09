@@ -1,6 +1,7 @@
 ﻿using Parking.Domain.Core;
 using Microsoft.AspNetCore.Mvc;
 using Parking.Domain.Interfaces;
+using Parking.Domain.DTO;
 
 namespace Parking.Controllers
 {
@@ -37,22 +38,30 @@ namespace Parking.Controllers
 
         // POST: api/models
         [HttpPost]
-        public IActionResult CreateModel([FromBody] Model model)
+        public IActionResult CreateModel([FromBody] ModelCreateDto model)
         {
             if (model == null)
             {
                 return BadRequest();
             }
 
-            _modelsRepository.Add(model);
-            return CreatedAtAction(nameof(GetModelById), new { id = model.Id }, model);
+            Model newModel = new Model()
+            {
+                Name = model.Name,
+                Year = model.Year,
+                IsElectric = model.IsElectric,
+                MarkId = model.MarkId
+            };
+
+            _modelsRepository.Add(newModel);
+            return CreatedAtAction(nameof(GetModelById), new { id = newModel.Id }, newModel);
         }
 
         // PUT: api/models/{id}
         [HttpPut("{id}")]
-        public IActionResult UpdateModel(int id, [FromBody] Model model)
+        public IActionResult UpdateModel(int id, [FromBody] ModelUpdateDto model)
         {
-            if (model == null || model.Id != id)
+            if (model == null)
             {
                 return BadRequest();
             }
@@ -66,7 +75,7 @@ namespace Parking.Controllers
             existingModel.Name = model.Name;
             existingModel.Year = model.Year;
             existingModel.IsElectric = model.IsElectric;
-            existingModel.MarkId = model.MarkId; // assuming MarkId can be updated
+            existingModel.MarkId = model.MarkId;
 
             _modelsRepository.Update(existingModel);
             return NoContent();

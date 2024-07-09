@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 
 namespace Parking.Domain.Core
@@ -18,9 +19,9 @@ namespace Parking.Domain.Core
 
         [Required]
         public int MarkId { get; set; }
-
+        [JsonIgnore]
         public Mark Mark { get; set; }
-
+        [JsonIgnore]
         public ICollection<Car> Cars { get; set; }
 
     }
