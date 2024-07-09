@@ -33,7 +33,7 @@ function Header() {
       setIsLogoOne(!isLogoOne);
       setIsLogoTwo(!isLogoTwo);
       setIsExpanded(false);
-    }, 2000);
+    }, 3000);
   };
 
   return (
@@ -49,7 +49,7 @@ function Header() {
           <img
             src="app/public/лого-2-часть.png"
             alt="логотип"
-            className={`rotating-logo ${isLogoTwo ? 'logo-two' : ''}`}
+            className={'rotating-logo'}
             onClick={handleLogoClick}
             style={{ height: `${sizeLogo}px` }}
           />
