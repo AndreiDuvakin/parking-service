@@ -36,6 +36,19 @@ const Orders = () => {
         fetchCars();
         fetchParkingPlaces();
         fetchFloors();
+
+        const interval = setInterval(() => {
+            fetchOrders();
+            fetchCars();
+            fetchParkingPlaces();
+            fetchFloors();
+                
+            useEffect(() => {
+                getParkingPlacesByFloor();
+            }, [currentFloorIndex, parkingPlaces]);
+        }, 10000); 
+
+        return () => clearInterval(interval);
     }, []);
 
     useEffect(() => {
