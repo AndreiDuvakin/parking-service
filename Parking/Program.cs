@@ -61,6 +61,17 @@ builder.Services.AddQuartz(q =>
         .WithSimpleSchedule(x => x
             .WithIntervalInSeconds(15)
             .RepeatForever())
+        .StartNow()); 
+    
+    var updateParkingCountsJobKey = new JobKey("UpdateParkingCountsJob");
+    q.AddJob<UpdateParkingCountsJob>(opts => opts.WithIdentity(updateParkingCountsJobKey));
+
+    q.AddTrigger(opts => opts
+        .ForJob(updateParkingCountsJobKey)
+        .WithIdentity("UpdateParkingCountsJob-trigger")
+        .WithSimpleSchedule(x => x
+            .WithIntervalInSeconds(15)
+            .RepeatForever())
         .StartNow());
 });
 
