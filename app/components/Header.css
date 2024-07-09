@@ -1,7 +1,22 @@
-/* Header.css */
+.logo-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .logo-text {
     height: 20px;
-    transition: opacity 0.5s ease-in-out;
+    transition: opacity 2s ease-in-out;
+    z-index: 1;
+}
+
+.logo-r-2 {
+    margin-right: 4rem;
+}
+
+.logo-r-1 {
+    margin-right: 4rem;
 }
 
 .rotating-logo {
@@ -9,18 +24,21 @@
     animation: rotate 5s linear infinite;
     transition: transform 0.5s ease-in-out;
     cursor: pointer;
-    position: relative;
-    z-index: 1;
+    position: absolute;
+    z-index: 2;
+    margin-left: 0.58rem;
+}
+
+.rotating-logo.logo-two {
+    margin-left: 2rem;
 }
 
 .rotating-logo.expanded {
     transform: scale(3);
-    z-index: 10;
 }
 
 .logo-text.hidden {
     opacity: 0;
-    /* Скрытие соседних логотипов */
 }
 
 .navbar-nav {

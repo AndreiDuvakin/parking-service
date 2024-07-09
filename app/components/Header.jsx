@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../AuthContext.jsx';
 import './Header.css';
@@ -8,15 +8,32 @@ function Header() {
   const user = JSON.parse(localStorage.getItem('user'));
   const [isLogoOne, setIsLogoOne] = useState(true);
   const [isLogoTwo, setIsLogoTwo] = useState(false);
-  const [isExpand, setIsExpand] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [sizeLogo, setSizeLogo] = useState(70);
+
+  useEffect(() => {
+    let interval;
+    if (isExpanded) {
+      interval = setInterval(() => {
+        setSizeLogo(prevSize => prevSize + 1);
+      }, 10);
+    } else {
+      interval = setInterval(() => {
+        setSizeLogo(prevSize => (prevSize > 70 ? prevSize - 1 : 70));
+        if (sizeLogo <= 70) clearInterval(interval);
+      }, 10);
+    }
+
+    return () => clearInterval(interval);
+  }, [isExpanded]);
 
   const handleLogoClick = () => {
-    setIsLogoOne(!isLogoOne);
-    setIsExpand(true);
+    setIsExpanded(true);
     setTimeout(() => {
+      setIsLogoOne(!isLogoOne);
       setIsLogoTwo(!isLogoTwo);
-      setIsExpand(false);
-    }, 3000);
+      setIsExpanded(false);
+    }, 2000);
   };
 
   return (
@@ -24,22 +41,23 @@ function Header() {
       <div className="container d-flex justify-content-between align-items-center">
         <div className="d-flex align-items-center logo-container">
           {!isLogoOne &&
-            <img src="app/public/лого-1-часть.png" alt="логотип" className={`logo-text ${!isLogoTwo ? 'hidden' : ''}`} />
+            <img src="app/public/лого-1-часть.png" alt="логотип" className={`logo-text logo-r-1 ${isExpanded ? 'hidden' : ''}`} />
           }
           {!isLogoTwo &&
-            <img src="app/public/лого-1-часть-вариант-2.png" alt="логотип" className={`logo-text ${!isLogoOne ? 'hidden' : ''}`} />
+            <img src="app/public/лого-1-часть-вариант-2.png" alt="логотип" className={`logo-text logo-r-2 ${isExpanded ? 'hidden' : ''}`} />
           }
           <img
             src="app/public/лого-2-часть.png"
             alt="логотип"
-            className={`rotating-logo ${isLogoOne ? 'expanded' : ''}`}
+            className={`rotating-logo ${isLogoTwo ? 'logo-two' : ''}`}
             onClick={handleLogoClick}
+            style={{ height: `${sizeLogo}px` }}
           />
           {!isLogoOne &&
-            <img src="app/public/лого-3-часть.png" alt="логотип" className={`logo-text ${!isLogoTwo ? 'hidden' : ''}`} />
+            <img src="app/public/лого-3-часть.png" alt="логотип" className={`logo-text logo-l-1 ${isExpanded ? 'hidden' : ''}`} />
           }
           {!isLogoTwo &&
-            <img src="app/public/лого-3-часть-вариант-2.png" alt="логотип" className={`logo-text ${!isLogoOne ? 'hidden' : ''}`} />
+            <img src="app/public/лого-3-часть-вариант-2.png" alt="логотип" className={`logo-text logo-l-2 ${isExpanded ? 'hidden' : ''}`} />
           }
         </div>
         <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
