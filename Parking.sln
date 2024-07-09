@@ -24,7 +24,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Parking.Application.Interfa
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Parking.Infrastructure.Business", "Infrastructure\Parking.Infrastructure.Business\Parking.Infrastructure.Business.csproj", "{B862C7B4-98BC-4A51-88AC-6CBFABD99448}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Parking.Domain.DTO", "Domain\Parking.Domain.DTO\Parking.Domain.DTO.csproj", "{FFBF2775-12BD-4D8B-B4A4-1F616792D203}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Parking.Domain.DTO", "Domain\Parking.Domain.DTO\Parking.Domain.DTO.csproj", "{FFBF2775-12BD-4D8B-B4A4-1F616792D203}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
