@@ -1,6 +1,7 @@
 ﻿using Parking.Domain.Core;
 using Microsoft.AspNetCore.Mvc;
 using Parking.Domain.Interfaces;
+using Parking.Domain.DTO;
 
 namespace Parking.Controllers
 {
@@ -37,22 +38,28 @@ namespace Parking.Controllers
 
         // POST: api/colors
         [HttpPost]
-        public IActionResult CreateColor([FromBody] Color color)
+        public IActionResult CreateColor([FromBody] ColorCreateDto color)
         {
             if (color == null)
             {
                 return BadRequest();
             }
 
-            _colorsRepository.Add(color);
-            return CreatedAtAction(nameof(GetColorById), new { id = color.Id }, color);
+            Color newColor = new Color()
+            {
+                Name = color.Name,
+                HEX = color.HEX
+            };
+
+            _colorsRepository.Add(newColor);
+            return CreatedAtAction(nameof(GetColorById), new { id = newColor.Id }, newColor);
         }
 
         // PUT: api/colors/{id}
         [HttpPut("{id}")]
-        public IActionResult UpdateColor(int id, [FromBody] Color color)
+        public IActionResult UpdateColor(int id, [FromBody] ColorUpdateDto color)
         {
-            if (color == null || color.Id != id)
+            if (color == null)
             {
                 return BadRequest();
             }

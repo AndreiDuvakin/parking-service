@@ -5,12 +5,17 @@ namespace Parking.Domain.DTO
         public int Id { get; set; }
         public string Name { get; set; }
         public string HEX { get; set; }
-        public List<int> CarIds { get; set; }
 
-        public ColorDto()
-        {
-            CarIds = new List<int>();
-        }
     }
+
+    public class ColorSimpleDto
+    {
+        public string Name { get; set; }
+        public string HEX { get; set; }
+    }
+
+    public class ColorCreateDto : ColorSimpleDto;
+
+    public class ColorUpdateDto : ColorSimpleDto;
 
 }

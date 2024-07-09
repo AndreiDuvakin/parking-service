@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 
 namespace Parking.Domain.Core
@@ -12,6 +13,7 @@ namespace Parking.Domain.Core
 
         public string HEX { get; set; }
 
+        [JsonIgnore]
         public ICollection<Car> Cars { get; set; }
 
     }
