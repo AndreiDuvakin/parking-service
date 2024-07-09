@@ -78,11 +78,9 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowOrigin",
         builder => builder
-            .WithOrigins("http://localhost:8081") // Разрешаем запросы с этого origin
+            .AllowAnyOrigin()
             .AllowAnyMethod()
-            .AllowAnyHeader()
-            .AllowCredentials()
-        );
+            .AllowAnyHeader());
 });
 
 var app = builder.Build();
