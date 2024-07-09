@@ -29,7 +29,8 @@ const Orders = () => {
     const [showPlaceDialog, setShowPlaceDialog] = useState(false);
     const [showSuccesOrderDialig, setShowSuccesOrderDialig] = useState(null);
     const [placesByFloor, setPlacesByFloor] = useState([]);
-    const [loading, setLoading] = useState(true); // Флаг загрузки данных
+    const [loading, setLoading] = useState(true);
+    const [selectedPlace, setSelectedPlace] = useState(null);
 
     useEffect(() => {
         fetchOrders();
@@ -72,9 +73,7 @@ const Orders = () => {
     const fetchParkingPlaces = async () => {
         try {
             const response = await axios.get('https://localhost:7112/api/ParkingPlaces');
-            const availableParkingPlaces = response.data.filter(place => place.isFree);
-            availableParkingPlaces.sort((a, b) => a.number - b.number);
-            setParkingPlaces(availableParkingPlaces);
+            setParkingPlaces(response.data);
         } catch (error) {
             console.error('Error fetching parking places:', error);
         }
@@ -205,12 +204,15 @@ const Orders = () => {
             const places = parkingPlaces.filter(place =>
                 place.floorId === floors[currentFloorIndex].id
             );
-            console.log(places, currentFloorIndex, floors[currentFloorIndex]);
             setPlacesByFloor(places);
         } catch (error) {
         } finally {
             setLoading(false);
         }
+    };
+
+    const onSelectItem = (selectedItem) => {
+        console.log(selectedItem);
     };
 
     function getCurrentDate() {
@@ -336,6 +338,8 @@ const Orders = () => {
                             ) : (
                                 <ParkingPlacesInteractiveTable
                                     parkingPlaces={placesByFloor}
+                                    onSelectItem={onSelectItem}
+                                    selectedPlace={selectedPlace}
                                 />
                             )}
                         </div>

@@ -1,12 +1,13 @@
 import React from 'react';
 import './ParkingPlacesTable.css';
 
-const ParkingPlacesInteractiveTable = ({ parkingPlaces }) => {
+const ParkingPlacesInteractiveTable = ({ parkingPlaces, onSelectItem, selectedPlace }) => {
     const createTables = () => {
+        const sortedParkingPlaces = [...parkingPlaces].sort((a, b) => a.number - b.number);
+
         const tables = [];
         const totalSpaces = parkingPlaces.length;
         let currentIndex = 0;
-        console.log(parkingPlaces);
 
         while (currentIndex < totalSpaces) {
             const rows = [];
@@ -14,11 +15,16 @@ const ParkingPlacesInteractiveTable = ({ parkingPlaces }) => {
             for (let i = 0; i < 6; i++) {
                 const cols = [];
 
-                // Первый столбец с парковочным местом (если есть)
                 if (currentIndex < totalSpaces) {
+                    const parkingPlace = sortedParkingPlaces[currentIndex];
                     cols.push(
-                        <td key={parkingPlaces[currentIndex].id} className="parking-space cell">
-                            {parkingPlaces[currentIndex].number}
+                        <td
+                            key={parkingPlace.id}
+                            className={'parking-space cell'}
+                        >
+                            <div onClick={() => onSelectItem(parkingPlace)} className={`parking-space-content ${!parkingPlace.isFree ? 'occupied' : ''}`}>
+                                {parkingPlace.number}
+                            </div>
                         </td>
                     );
                     currentIndex++;
@@ -26,11 +32,16 @@ const ParkingPlacesInteractiveTable = ({ parkingPlaces }) => {
                     cols.push(<td key={`empty-middle-${currentIndex}-${i}`} className="empty-cell cell"> </td>);
                 }
 
-                // Второй столбец с парковочным местом (если есть)
                 if (currentIndex < totalSpaces) {
+                    const parkingPlace = sortedParkingPlaces[currentIndex];
                     cols.push(
-                        <td key={parkingPlaces[currentIndex].id} className="parking-space cell">
-                            {parkingPlaces[currentIndex].number}
+                        <td
+                            key={parkingPlace.id}
+                            className={`parking-space cell`}
+                        >
+                            <div onClick={() => onSelectItem(parkingPlace)} className={`parking-space-content  ${!parkingPlace.isFree ? 'occupied' : ''}`}>
+                                {parkingPlace.number}
+                            </div>
                         </td>
                     );
                     currentIndex++;
@@ -42,7 +53,7 @@ const ParkingPlacesInteractiveTable = ({ parkingPlaces }) => {
             }
 
             tables.push(
-                <table key={`table-${currentIndex}`} className="table">
+                <table key={`table-${currentIndex}`} className="table interactive-table">
                     <tbody>{rows}</tbody>
                 </table>
             );

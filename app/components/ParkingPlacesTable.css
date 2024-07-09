@@ -5,11 +5,15 @@
     overflow-x: auto;
     background-color: #f2f2f2;
     padding: 10px;
+    justify-content: center;
+    align-items: center;
 }
 
-.table {
+.interactive-table {
     margin: 5px;
-    border-collapse: collapse;
+    margin-left: 2rem;
+    margin-right: 2rem;
+    width: 10rem;
 }
 
 .empty-cell,
@@ -18,4 +22,20 @@
     height: 50px;
     background-color: transparent !important;
     border: 1px solid #ddd;
+}
+
+.parking-space-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(102, 183, 87);
+    color: #f2f2f2;
+    border-radius: 8px;
+    width: 100%;
+    height: 100%;
+}
+
+.occupied {
+    background-color: #5a5a5a !important;
+    color: white;
 }
