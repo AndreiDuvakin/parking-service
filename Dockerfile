@@ -27,7 +27,7 @@ COPY ssl /ssl
 
 # Настраиваем порты и переменные среды для HTTPS
 EXPOSE 5000
-ENV ASPNETCORE_URLS=https://+:5001;http://+:5000
+ENV ASPNETCORE_URLS=http://+:5000
 ENV ASPNETCORE_Kestrel__Certificates__Default__Path=/ssl/aspnetcore.crt
 ENV ASPNETCORE_Kestrel__Certificates__Default__KeyPath=/ssl/aspnetcore.key
 
