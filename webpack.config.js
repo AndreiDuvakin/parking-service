@@ -13,8 +13,10 @@ module.exports = {
         static: {
             directory: path.join(__dirname, "/"),
         },
-        port: 8081,
-        open: true
+        port: 3000,
+        host: "0.0.0.0",
+        open: true,
+        allowedHosts: "all"
     },
     module: {
         rules: [   //загрузчик для jsx
