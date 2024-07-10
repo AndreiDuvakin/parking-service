@@ -14,6 +14,7 @@ const Parkings = () => {
     });
     const [editingParkingPlaceId, setEditingParkingPlaceId] = useState(null);
     const [showDialog, setShowDialog] = useState(false);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         fetchParkingPlaces();
@@ -27,9 +28,19 @@ const Parkings = () => {
         return () => clearInterval(interval);
     }, []);
 
+    const validateFields = () => {
+        if (!newParkingPlace.number || !newParkingPlace.floorId) {
+            setTimeout(() => {
+                setError(null);
+            }, 3000);
+            return false;
+        }
+        return true;
+    };
+
     const fetchParkingPlaces = async () => {
         try {
-            const response = await axios.get('https://localhost:7112/api/parkingplaces');
+            const response = await axios.get('https://api.parking.numerum.site/api/parkingplaces');
             setParkingPlaces(response.data);
         } catch (error) {
             console.error('Error fetching parking places:', error);
@@ -38,7 +49,7 @@ const Parkings = () => {
 
     const fetchFloors = async () => {
         try {
-            const response = await axios.get('https://localhost:7112/api/floors');
+            const response = await axios.get('https://api.parking.numerum.site/api/floors');
             setFloors(response.data);
         } catch (error) {
             console.error('Error fetching floors:', error);
@@ -57,6 +68,12 @@ const Parkings = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        if (!validateFields()) {
+            setError('Пожалуйста, заполните все поля.');
+            return;
+        }
+
         const parkingPlaceDto = {
             number: parseInt(newParkingPlace.number),
             hasCharging: newParkingPlace.hasCharging,
@@ -66,9 +83,9 @@ const Parkings = () => {
 
         try {
             if (editingParkingPlaceId) {
-                await axios.put(`https://localhost:7112/api/parkingplaces/${editingParkingPlaceId}`, parkingPlaceDto);
+                await axios.put(`https://api.parking.numerum.site/api/parkingplaces/${editingParkingPlaceId}`, parkingPlaceDto);
             } else {
-                await axios.post('https://localhost:7112/api/parkingplaces', parkingPlaceDto);
+                await axios.post('https://api.parking.numerum.site/api/parkingplaces', parkingPlaceDto);
             }
             fetchParkingPlaces();
             setNewParkingPlace({
@@ -108,7 +125,7 @@ const Parkings = () => {
 
     const handleDelete = async (parkingPlaceId) => {
         try {
-            await axios.delete(`https://localhost:7112/api/parkingplaces/${parkingPlaceId}`);
+            await axios.delete(`https://api.parking.numerum.site/api/parkingplaces/${parkingPlaceId}`);
             fetchParkingPlaces();
         } catch (error) {
             console.error('Error deleting parking place:', error);
@@ -194,6 +211,12 @@ const Parkings = () => {
                         {editingParkingPlaceId ? 'Отменить' : 'Сбросить'}
                     </a>
                 </div>
+                {
+                    error &&
+                    <div class="alert alert-danger mt-3" role="alert">
+                        {error}
+                    </div>
+                }
             </form>
             <h3 className="mt-5">Список парковочных мест</h3>
             <table className="table table-bordered">

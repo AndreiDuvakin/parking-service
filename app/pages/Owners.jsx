@@ -12,6 +12,7 @@ const Owners = () => {
         birthday: ''
     });
     const [editingOwnerId, setEditingOwnerId] = useState(null);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         fetchOwners();
@@ -23,9 +24,19 @@ const Owners = () => {
         return () => clearInterval(interval);
     }, []);
 
+    const validateFields = () => {
+        if (!newOwner.firstName || !newOwner.lastName || !newOwner.phone || !newOwner.email || !newOwner.birthday) {
+            setTimeout(() => {
+                setError(null);
+            }, 3000);
+            return false;
+        }
+        return true;
+    };
+
     const fetchOwners = async () => {
         try {
-            const response = await axios.get('https://localhost:7112/api/owners');
+            const response = await axios.get('https://api.parking.numerum.site/api/owners');
             console.log()
             setOwners(response.data);
         } catch (error) {
@@ -41,6 +52,11 @@ const Owners = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
+        if (!validateFields()) {
+            setError('Пожалуйста, заполните все поля.');
+            return;
+        }
+
         const ownerDto = {
             firstName: newOwner.firstName,
             lastName: newOwner.lastName,
@@ -52,9 +68,9 @@ const Owners = () => {
 
         try {
             if (editingOwnerId) {
-                await axios.put(`https://localhost:7112/api/owners/${editingOwnerId}`, ownerDto);
+                await axios.put(`https://api.parking.numerum.site/api/owners/${editingOwnerId}`, ownerDto);
             } else {
-                await axios.post('https://localhost:7112/api/owners', ownerDto);
+                await axios.post('https://api.parking.numerum.site/api/owners', ownerDto);
             }
             fetchOwners();
             setNewOwner({
@@ -97,7 +113,7 @@ const Owners = () => {
 
     const handleDelete = async (ownerId) => {
         try {
-            await axios.delete(`https://localhost:7112/api/owners/${ownerId}`);
+            await axios.delete(`https://api.parking.numerum.site/api/owners/${ownerId}`);
             fetchOwners();
         } catch (error) {
             console.error('Error deleting owner:', error);
@@ -188,6 +204,12 @@ const Owners = () => {
                         {editingOwnerId ? 'Отменить' : 'Сбросить'}
                     </a>
                 </div>
+                {
+                    error &&
+                    <div class="alert alert-danger mt-3" role="alert">
+                        {error}
+                    </div>
+                }
             </form>
             <h3 className="mt-5">Список владельцев автомобилей</h3>
             <table className="table table-bordered">

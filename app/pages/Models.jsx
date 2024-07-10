@@ -13,6 +13,7 @@ const Models = () => {
     });
     const [editingModelId, setEditingModelId] = useState(null);
     const [showMarkDialog, setShowMarkDialog] = useState(false);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         fetchModels();
@@ -26,9 +27,19 @@ const Models = () => {
         return () => clearInterval(interval);
     }, []);
 
+    const validateFields = () => {
+        if (!newModel.name || !newModel.year || !newModel.markId) {
+            setTimeout(() => {
+                setError(null);
+            }, 3000);
+            return false;
+        }
+        return true;
+    };
+
     const fetchModels = async () => {
         try {
-            const response = await axios.get('https://localhost:7112/api/Models');
+            const response = await axios.get('https://api.parking.numerum.site/api/Models');
             setModels(response.data);
         } catch (error) {
             console.error('Error fetching models:', error);
@@ -37,7 +48,7 @@ const Models = () => {
 
     const fetchMarks = async () => {
         try {
-            const response = await axios.get('https://localhost:7112/api/Marks');
+            const response = await axios.get('https://api.parking.numerum.site/api/Marks');
             setMarks(response.data);
         } catch (error) {
             console.error('Error fetching marks:', error);
@@ -53,11 +64,16 @@ const Models = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
+        if (!validateFields()) {
+            setError('Пожалуйста, заполните все поля.');
+            return;
+        }
+
         try {
             if (editingModelId) {
-                await axios.put(`https://localhost:7112/api/Models/${editingModelId}`, newModel);
+                await axios.put(`https://api.parking.numerum.site/api/Models/${editingModelId}`, newModel);
             } else {
-                await axios.post('https://localhost:7112/api/Models', newModel);
+                await axios.post('https://api.parking.numerum.site/api/Models', newModel);
             }
             fetchModels();
             resetForm();
@@ -78,7 +94,7 @@ const Models = () => {
 
     const handleDelete = async (modelId) => {
         try {
-            await axios.delete(`https://localhost:7112/api/Models/${modelId}`);
+            await axios.delete(`https://api.parking.numerum.site/api/Models/${modelId}`);
             fetchModels();
         } catch (error) {
             console.error('Error deleting model:', error);
@@ -177,6 +193,12 @@ const Models = () => {
                         {editingModelId ? 'Отменить' : 'Сбросить'}
                     </button>
                 </div>
+                {
+                    error &&
+                    <div class="alert alert-danger mt-3" role="alert">
+                        {error}
+                    </div>
+                }
             </form>
             <h3 className="mt-5">Список моделей автомобилей</h3>
             <table className="table table-bordered">

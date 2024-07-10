@@ -29,6 +29,7 @@ const Orders = () => {
     const [showPlaceDialog, setShowPlaceDialog] = useState(false);
     const [showSuccesOrderDialig, setShowSuccesOrderDialig] = useState(null);
     const [placesByFloor, setPlacesByFloor] = useState([]);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         fetchOrders();
@@ -52,16 +53,26 @@ const Orders = () => {
 
     const fetchOrders = async () => {
         try {
-            const response = await axios.get('https://localhost:7112/api/Orders');
+            const response = await axios.get('https://api.parking.numerum.site/api/Orders');
             setOrders(response.data);
         } catch (error) {
             console.error('Error fetching orders:', error);
         }
     };
 
+    const validateFields = () => {
+        if (!newOrder.paitDays || !newOrder.startDate || !newOrder.carId || !newOrder.parkingPlaceId) {
+            setTimeout(() => {
+                setError(null);
+            }, 3000);
+            return false;
+        }
+        return true;
+    };
+
     const fetchFloors = async () => {
         try {
-            const response = await axios.get('https://localhost:7112/api/floors');
+            const response = await axios.get('https://api.parking.numerum.site/api/floors');
             setFloors(response.data);
         } catch (error) {
             console.error('Error fetching floors:', error);
@@ -70,7 +81,7 @@ const Orders = () => {
 
     const fetchCars = async () => {
         try {
-            const response = await axios.get('https://localhost:7112/api/Cars');
+            const response = await axios.get('https://api.parking.numerum.site/api/Cars');
             setCars(response.data);
         } catch (error) {
             console.error('Error fetching cars:', error);
@@ -79,7 +90,7 @@ const Orders = () => {
 
     const fetchParkingPlaces = async () => {
         try {
-            const response = await axios.get('https://localhost:7112/api/ParkingPlaces');
+            const response = await axios.get('https://api.parking.numerum.site/api/ParkingPlaces');
             setParkingPlaces(response.data);
         } catch (error) {
             console.error('Error fetching parking places:', error);
@@ -100,6 +111,11 @@ const Orders = () => {
     };
 
     const submitOrder = async () => {
+        if (!validateFields()) {
+            setError('Пожалуйста, заполните все поля.');
+            return;
+        }
+
         const orderDto = {
             paitDays: parseInt(newOrder.paitDays),
             startDate: newOrder.startDate,
@@ -111,9 +127,9 @@ const Orders = () => {
 
         try {
             if (editingOrderId) {
-                await axios.put(`https://localhost:7112/api/Orders/${editingOrderId}`, orderDto);
+                await axios.put(`https://api.parking.numerum.site/api/Orders/${editingOrderId}`, orderDto);
             } else {
-                await axios.post('https://localhost:7112/api/Orders', orderDto);
+                await axios.post('https://api.parking.numerum.site/api/Orders', orderDto);
             }
             fetchOrders();
             setNewOrder({
@@ -159,7 +175,7 @@ const Orders = () => {
 
     const handleDelete = async (orderId) => {
         try {
-            await axios.delete(`https://localhost:7112/api/Orders/${orderId}`);
+            await axios.delete(`https://api.parking.numerum.site/api/Orders/${orderId}`);
             fetchOrders();
         } catch (error) {
             console.error('Error deleting order:', error);
@@ -350,6 +366,12 @@ const Orders = () => {
                         {editingOrderId ? 'Отменить' : 'Сбросить'}
                     </a>
                 </div>
+                {
+                    error &&
+                    <div class="alert alert-danger mt-3" role="alert">
+                        {error}
+                    </div>
+                }
             </form>
             <h3 className="mt-5">Список заказов</h3>
             <table className="table table-bordered">
@@ -446,7 +468,7 @@ const Orders = () => {
                             endDate: selectedDate
                         };
 
-                        await axios.put(`https://localhost:7112/api/Orders/${order.id}`, orderDto);
+                        await axios.put(`https://api.parking.numerum.site/api/Orders/${order.id}`, orderDto);
                         fetchOrders();
                     }
                 }
