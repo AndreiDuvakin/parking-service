@@ -29,7 +29,6 @@ const Orders = () => {
     const [showPlaceDialog, setShowPlaceDialog] = useState(false);
     const [showSuccesOrderDialig, setShowSuccesOrderDialig] = useState(null);
     const [placesByFloor, setPlacesByFloor] = useState([]);
-    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         fetchOrders();
@@ -171,7 +170,8 @@ const Orders = () => {
         setNewOrder({
             ...newOrder,
             carNumber: selecteItem.number,
-            carId: selecteItem.id
+            carId: selecteItem.id,
+            isElectricCar: selecteItem.isElectric
         });
         setShowCarDialog(false);
     };
@@ -212,15 +212,12 @@ const Orders = () => {
     };
 
     const getParkingPlacesByFloor = async () => {
-        setLoading(true);
         try {
             const places = parkingPlaces.filter(place =>
                 place.floorId === floors[currentFloorIndex].id
             );
             setPlacesByFloor(places);
         } catch (error) {
-        } finally {
-            setLoading(false);
         }
     };
 
@@ -338,6 +335,7 @@ const Orders = () => {
                                     parkingPlaces={placesByFloor}
                                     onSelectItem={onSelectItem}
                                     selectedPlaceId={newOrder.parkingPlaceId}
+                                    isElectricCar={newOrder.isElectricCar}
                                 />
 
                             </div>

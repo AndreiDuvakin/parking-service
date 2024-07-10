@@ -1,7 +1,7 @@
 import React from 'react';
 import './ParkingPlacesTable.css';
 
-const ParkingPlacesInteractiveTable = ({ parkingPlaces, onSelectItem, selectedPlaceId }) => {
+const ParkingPlacesInteractiveTable = ({ parkingPlaces, onSelectItem, selectedPlaceId, isElectricCar }) => {
     const createTables = () => {
         const sortedParkingPlaces = [...parkingPlaces].sort((a, b) => a.number - b.number);
 
@@ -17,8 +17,12 @@ const ParkingPlacesInteractiveTable = ({ parkingPlaces, onSelectItem, selectedPl
 
                 if (currentIndex < totalSpaces) {
                     const parkingPlace = sortedParkingPlaces[currentIndex];
-                    const isOccupied = !parkingPlace.isFree;
+                    let isOccupied = !parkingPlace.isFree;
                     const isSelected = selectedPlaceId && selectedPlaceId === parkingPlace.id;
+
+                    if (isElectricCar && !parkingPlace.hasCharging) {
+                        isOccupied = true;
+                    }
 
                     cols.push(
                         <td
@@ -38,8 +42,12 @@ const ParkingPlacesInteractiveTable = ({ parkingPlaces, onSelectItem, selectedPl
 
                 if (currentIndex < totalSpaces) {
                     const parkingPlace = sortedParkingPlaces[currentIndex];
-                    const isOccupied = !parkingPlace.isFree;
+                    let isOccupied = !parkingPlace.isFree;
                     const isSelected = selectedPlaceId && selectedPlaceId === parkingPlace.id;
+
+                    if (isElectricCar && !parkingPlace.hasCharging) {
+                        isOccupied = true;
+                    }
 
                     cols.push(
                         <td
