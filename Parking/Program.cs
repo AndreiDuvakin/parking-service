@@ -6,8 +6,6 @@ using Parking.Infrastructure.Business;
 using Microsoft.OpenApi.Models;
 
 using Quartz;
-using Quartz.Impl;
-using Quartz.Spi;
 using Parking.Jobs;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -61,8 +59,8 @@ builder.Services.AddQuartz(q =>
         .WithSimpleSchedule(x => x
             .WithIntervalInSeconds(10)
             .RepeatForever())
-        .StartNow()); 
-    
+        .StartNow());
+
     var updateParkingCountsJobKey = new JobKey("UpdateParkingCountsJob");
     q.AddJob<UpdateParkingCountsJob>(opts => opts.WithIdentity(updateParkingCountsJobKey));
 
@@ -106,7 +104,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI(c =>
     {
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "Parking API v1");
-        c.RoutePrefix = string.Empty; // Swagger будет доступен по адресу http://localhost:<port>
+        c.RoutePrefix = string.Empty;
     });
 }
 else
@@ -125,4 +123,4 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-app.Run();
+app.Run("https://0.0.0.0:5000");

@@ -1,7 +1,5 @@
-﻿using Microsoft.Extensions.Configuration;
-using Npgsql;
+﻿using Npgsql;
 using Quartz;
-using System.Threading.Tasks;
 
 namespace Parking.Jobs
 {
