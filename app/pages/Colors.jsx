@@ -6,7 +6,7 @@ const Colors = () => {
     const [colors, setColors] = useState([]);
     const [newColor, setNewColor] = useState({ id: '', name: '', hex: '' });
     const [editingColorId, setEditingColorId] = useState(null);
-    const [showColorDialog, setShowColorDialog] = useState(false);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         fetchColors();
@@ -18,9 +18,19 @@ const Colors = () => {
         return () => clearInterval(interval);
     }, []);
 
+    const validateFields = () => {
+        if (!newColor.name || !newColor.hex) {
+            setTimeout(() => {
+                setError(null);
+            }, 3000);
+            return false;
+        }
+        return true;
+    };
+
     const fetchColors = async () => {
         try {
-            const response = await axios.get('https://localhost:7112/api/Colors');
+            const response = await axios.get('https://api.parking.numerum.site/api/Colors');
             setColors(response.data);
         } catch (error) {
             console.error('Error fetching colors:', error);
@@ -35,11 +45,16 @@ const Colors = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
+        if (!validateFields()) {
+            setError('Пожалуйста, заполните все поля.');
+            return;
+        }
+
         try {
             if (editingColorId) {
-                await axios.put(`https://localhost:7112/api/Colors/${editingColorId}`, newColor);
+                await axios.put(`https://api.parking.numerum.site/api/Colors/${editingColorId}`, newColor);
             } else {
-                await axios.post('https://localhost:7112/api/Colors', newColor);
+                await axios.post('https://api.parking.numerum.site/api/Colors', newColor);
             }
             fetchColors();
             setNewColor({ id: '', name: '', hex: '' });
@@ -56,7 +71,7 @@ const Colors = () => {
 
     const handleDelete = async (colorId) => {
         try {
-            await axios.delete(`https://localhost:7112/api/Colors/${colorId}`);
+            await axios.delete(`https://api.parking.numerum.site/api/Colors/${colorId}`);
             fetchColors();
         } catch (error) {
             console.error('Error deleting color:', error);
@@ -105,6 +120,12 @@ const Colors = () => {
                         {editingColorId ? 'Отменить' : 'Сбросить'}
                     </button>
                 </div>
+                {
+                    error &&
+                    <div class="alert alert-danger mt-3" role="alert">
+                        {error}
+                    </div>
+                }
             </form>
             <h3 className="mt-5">Список цветов</h3>
             <table className="table table-bordered">

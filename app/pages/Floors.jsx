@@ -5,6 +5,7 @@ const Floors = () => {
     const [floors, setFloors] = useState([]);
     const [newFloor, setNewFloor] = useState({ number: '', freeCount: 0 });
     const [editingFloorId, setEditingFloorId] = useState(null);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         fetchFloors();
@@ -16,9 +17,19 @@ const Floors = () => {
         return () => clearInterval(interval);
     }, []);
 
+    const validateFields = () => {
+        if (!newFloor.number) {
+            setTimeout(() => {
+                setError(null);
+            }, 3000);
+            return false;
+        }
+        return true;
+    };
+
     const fetchFloors = async () => {
         try {
-            const response = await axios.get('https://localhost:7112/api/Floors');
+            const response = await axios.get('https://api.parking.numerum.site/api/Floors');
             setFloors(response.data);
         } catch (error) {
             console.error('Error fetching floors:', error);
@@ -33,11 +44,16 @@ const Floors = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
+        if (!validateFields()) {
+            setError('Пожалуйста, заполните все поля.');
+            return;
+        }
+
         try {
             if (editingFloorId) {
-                await axios.put(`https://localhost:7112/api/Floors/${editingFloorId}`, newFloor);
+                await axios.put(`https://api.parking.numerum.site/api/Floors/${editingFloorId}`, newFloor);
             } else {
-                await axios.post('https://localhost:7112/api/Floors', newFloor);
+                await axios.post('https://api.parking.numerum.site/api/Floors', newFloor);
             }
             fetchFloors();
             setNewFloor({ number: '', freeCount: 0 });
@@ -54,7 +70,7 @@ const Floors = () => {
 
     const handleDelete = async (floorId) => {
         try {
-            await axios.delete(`https://localhost:7112/api/Floors/${floorId}`);
+            await axios.delete(`https://api.parking.numerum.site/api/Floors/${floorId}`);
             fetchFloors();
         } catch (error) {
             console.error('Error deleting floor:', error);
@@ -91,6 +107,12 @@ const Floors = () => {
                         {editingFloorId ? 'Отменить' : 'Сбросить'}
                     </button>
                 </div>
+                {
+                    error &&
+                    <div class="alert alert-danger mt-3" role="alert">
+                        {error}
+                    </div>
+                }
             </form>
             <h3 className="mt-5">Список этажей</h3>
             <table className="table table-bordered">

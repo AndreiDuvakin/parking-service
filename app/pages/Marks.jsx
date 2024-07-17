@@ -6,6 +6,7 @@ const Marks = () => {
     const [marks, setMarks] = useState([]);
     const [newMark, setNewMark] = useState({ name: '' });
     const [editingMarkId, setEditingMarkId] = useState(null);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         fetchMarks();
@@ -17,9 +18,19 @@ const Marks = () => {
         return () => clearInterval(interval);
     }, []);
 
+    const validateFields = () => {
+        if (!newMark.name) {
+            setTimeout(() => {
+                setError(null);
+            }, 3000);
+            return false;
+        }
+        return true;
+    };
+
     const fetchMarks = async () => {
         try {
-            const response = await axios.get('https://localhost:7112/api/Marks');
+            const response = await axios.get('https://api.parking.numerum.site/api/Marks');
             setMarks(response.data);
         } catch (error) {
             console.error('Error fetching marks:', error);
@@ -34,11 +45,16 @@ const Marks = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
+        if (!validateFields()) {
+            setError('Пожалуйста, заполните все поля.');
+            return;
+        }
+
         try {
             if (editingMarkId) {
-                await axios.put(`https://localhost:7112/api/Marks/${editingMarkId}`, newMark);
+                await axios.put(`https://api.parking.numerum.site/api/Marks/${editingMarkId}`, newMark);
             } else {
-                await axios.post('https://localhost:7112/api/Marks', newMark);
+                await axios.post('https://api.parking.numerum.site/api/Marks', newMark);
             }
             fetchMarks();
             setNewMark({ name: '' });
@@ -55,7 +71,7 @@ const Marks = () => {
 
     const handleDelete = async (markId) => {
         try {
-            await axios.delete(`https://localhost:7112/api/Marks/${markId}`);
+            await axios.delete(`https://api.parking.numerum.site/api/Marks/${markId}`);
             fetchMarks();
         } catch (error) {
             console.error('Error deleting mark:', error);
@@ -92,6 +108,12 @@ const Marks = () => {
                         {editingMarkId ? 'Отменить' : 'Сбросить'}
                     </button>
                 </div>
+                {
+                    error &&
+                    <div class="alert alert-danger mt-3" role="alert">
+                        {error}
+                    </div>
+                }
             </form>
             <h3 className="mt-5">Список марок автомобилей</h3>
             <table className="table table-bordered">

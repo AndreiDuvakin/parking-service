@@ -25,6 +25,7 @@ const Cars = () => {
     const [showModelDialog, setShowModelDialog] = useState(false);
     const [showColorDialog, setShowColorDialog] = useState(false);
     const [showOwnerDialog, setShowOwnerDialog] = useState(false);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         fetchCars();
@@ -44,9 +45,19 @@ const Cars = () => {
         return () => clearInterval(interval);
     }, []);
 
+    const validateFields = () => {
+        if (!newCar.number || !newCar.markId || !newCar.modelId || !newCar.colorId || !newCar.ownerId) {
+            setTimeout(() => {
+                setError(null);
+            }, 3000);
+            return false;
+        }
+        return true;
+    };
+
     const fetchCars = async () => {
         try {
-            const response = await axios.get('https://localhost:7112/api/Cars');
+            const response = await axios.get('https://api.parking.numerum.site/api/Cars');
             setCars(response.data);
         } catch (error) {
             console.error('Error fetching cars:', error);
@@ -55,7 +66,7 @@ const Cars = () => {
 
     const fetchModels = async () => {
         try {
-            const response = await axios.get('https://localhost:7112/api/Models');
+            const response = await axios.get('https://api.parking.numerum.site/api/Models');
             setModels(response.data);
         } catch (error) {
             console.error('Error fetching models:', error);
@@ -64,7 +75,7 @@ const Cars = () => {
 
     const fetchMarks = async () => {
         try {
-            const response = await axios.get('https://localhost:7112/api/Marks');
+            const response = await axios.get('https://api.parking.numerum.site/api/Marks');
             setMarks(response.data);
         } catch (error) {
             console.error('Error fetching marks:', error);
@@ -73,7 +84,7 @@ const Cars = () => {
 
     const fetchColors = async () => {
         try {
-            const response = await axios.get('https://localhost:7112/api/Colors');
+            const response = await axios.get('https://api.parking.numerum.site/api/Colors');
             setColors(response.data);
         } catch (error) {
             console.error('Error fetching colors:', error);
@@ -82,7 +93,7 @@ const Cars = () => {
 
     const fetchOwners = async () => {
         try {
-            const response = await axios.get('https://localhost:7112/api/Owners');
+            const response = await axios.get('https://api.parking.numerum.site/api/Owners');
             setOwners(response.data);
         } catch (error) {
             console.error('Error fetching owners:', error);
@@ -97,6 +108,11 @@ const Cars = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
+        if (!validateFields()) {
+            setError('Пожалуйста, заполните все поля.');
+            return;
+        }
+
         const carDto = {
             number: newCar.carNumber,
             colorId: newCar.carColorId,
@@ -106,9 +122,9 @@ const Cars = () => {
 
         try {
             if (editingCarId) {
-                await axios.put(`https://localhost:7112/api/Cars/${editingCarId}`, carDto);
+                await axios.put(`https://api.parking.numerum.site/api/Cars/${editingCarId}`, carDto);
             } else {
-                await axios.post('https://localhost:7112/api/Cars', carDto);
+                await axios.post('https://api.parking.numerum.site/api/Cars', carDto);
             }
             fetchCars();
             setNewCar({
@@ -147,7 +163,7 @@ const Cars = () => {
 
     const handleDelete = async (carId) => {
         try {
-            await axios.delete(`https://localhost:7112/api/Cars/${carId}`);
+            await axios.delete(`https://api.parking.numerum.site/api/Cars/${carId}`);
             fetchCars();
         } catch (error) {
             console.error('Error deleting car:', error);
@@ -324,6 +340,12 @@ const Cars = () => {
                         {editingCarId ? 'Отменить' : 'Сбросить'}
                     </a>
                 </div>
+                {
+                    error &&
+                    <div class="alert alert-danger mt-3" role="alert">
+                        {error}
+                    </div>
+                }
             </form>
             <h3 className="mt-5">Список автомобилей</h3>
             <table className="table table-bordered">
