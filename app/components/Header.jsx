@@ -41,23 +41,23 @@ function Header() {
       <div className="container d-flex justify-content-between align-items-center">
         <div className="d-flex align-items-center logo-container">
           {!isLogoOne &&
-            <img src="app/public/лого-1-часть.png" alt="логотип" className={`logo-text logo-r-1 ${isExpanded ? 'hidden' : ''}`} />
+            <img src="public/лого-1-часть.png" alt="логотип" className={`logo-text logo-r-1 ${isExpanded ? 'hidden' : ''}`} />
           }
           {!isLogoTwo &&
-            <img src="app/public/лого-1-часть-вариант-2.png" alt="логотип" className={`logo-text logo-r-2 ${isExpanded ? 'hidden' : ''}`} />
+            <img src="public/лого-1-часть-вариант-2.png" alt="логотип" className={`logo-text logo-r-2 ${isExpanded ? 'hidden' : ''}`} />
           }
           <img
-            src="app/public/лого-2-часть.png"
+            src="public/лого-2-часть.png"
             alt="логотип"
             className={'rotating-logo'}
             onClick={handleLogoClick}
             style={{ height: `${sizeLogo}px` }}
           />
           {!isLogoOne &&
-            <img src="app/public/лого-3-часть.png" alt="логотип" className={`logo-text logo-l-1 ${isExpanded ? 'hidden' : ''}`} />
+            <img src="public/лого-3-часть.png" alt="логотип" className={`logo-text logo-l-1 ${isExpanded ? 'hidden' : ''}`} />
           }
           {!isLogoTwo &&
-            <img src="app/public/лого-3-часть-вариант-2.png" alt="логотип" className={`logo-text logo-l-2 ${isExpanded ? 'hidden' : ''}`} />
+            <img src="public/лого-3-часть-вариант-2.png" alt="логотип" className={`logo-text logo-l-2 ${isExpanded ? 'hidden' : ''}`} />
           }
         </div>
         <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
