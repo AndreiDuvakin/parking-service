@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import SelectionDialog from '../components/SelectionDialog.jsx';
 import EndDateDialog from '../components/EndDateDialog.jsx';
 import ParkingPlacesInteractiveTable from '../components/ParkingPlacesTable.jsx';
 import './Orders.css';
+import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
+import {faChevronLeft, faChevronRight} from "@fortawesome/free-solid-svg-icons";
 
 const Orders = () => {
     const user = JSON.parse(localStorage.getItem('user'));
@@ -53,7 +53,7 @@ const Orders = () => {
 
     const fetchOrders = async () => {
         try {
-            const response = await axios.get('https://api.parking.numerum.site/api/Orders');
+            const response = await axios.get('https://api.parking.numerum.team/api/Orders');
             setOrders(response.data);
         } catch (error) {
             console.error('Error fetching orders:', error);
@@ -72,7 +72,7 @@ const Orders = () => {
 
     const fetchFloors = async () => {
         try {
-            const response = await axios.get('https://api.parking.numerum.site/api/floors');
+            const response = await axios.get('https://api.parking.numerum.team/api/floors');
             setFloors(response.data);
         } catch (error) {
             console.error('Error fetching floors:', error);
@@ -81,7 +81,7 @@ const Orders = () => {
 
     const fetchCars = async () => {
         try {
-            const response = await axios.get('https://api.parking.numerum.site/api/Cars');
+            const response = await axios.get('https://api.parking.numerum.team/api/Cars');
             setCars(response.data);
         } catch (error) {
             console.error('Error fetching cars:', error);
@@ -90,7 +90,7 @@ const Orders = () => {
 
     const fetchParkingPlaces = async () => {
         try {
-            const response = await axios.get('https://api.parking.numerum.site/api/ParkingPlaces');
+            const response = await axios.get('https://api.parking.numerum.team/api/ParkingPlaces');
             setParkingPlaces(response.data);
         } catch (error) {
             console.error('Error fetching parking places:', error);
@@ -127,9 +127,9 @@ const Orders = () => {
 
         try {
             if (editingOrderId) {
-                await axios.put(`https://api.parking.numerum.site/api/Orders/${editingOrderId}`, orderDto);
+                await axios.put(`https://api.parking.numerum.team/api/Orders/${editingOrderId}`, orderDto);
             } else {
-                await axios.post('https://api.parking.numerum.site/api/Orders', orderDto);
+                await axios.post('https://api.parking.numerum.team/api/Orders', orderDto);
             }
             fetchOrders();
             setNewOrder({
@@ -175,7 +175,7 @@ const Orders = () => {
 
     const handleDelete = async (orderId) => {
         try {
-            await axios.delete(`https://api.parking.numerum.site/api/Orders/${orderId}`);
+            await axios.delete(`https://api.parking.numerum.team/api/Orders/${orderId}`);
             fetchOrders();
         } catch (error) {
             console.error('Error deleting order:', error);
@@ -327,17 +327,17 @@ const Orders = () => {
                     newOrder.carId && (!newOrder.endDate || newOrder.endDate.split('T')[0] == '0001-01-01') &&
                     <div className="mt-3 d-flex align-items-center mb-3">
                         <div className="col-4">
-                            <a className="btn btn-link" onClick={() => handleFloorChange(-1)}>
+                            <button className="btn btn-link" onClick={() => handleFloorChange(-1)}>
                                 <FontAwesomeIcon icon={faChevronLeft} />
-                            </a>
+                            </button>
                         </div>
                         <div className="col-4 text-center">
                             <span className="fs-5">{floors.length > 0 && floors[currentFloorIndex].number} этаж</span>
                         </div>
                         <div className="col-4 text-right">
-                            <a className="btn btn-link" onClick={() => handleFloorChange(1)}>
+                            <button className="btn btn-link" onClick={() => handleFloorChange(1)}>
                                 <FontAwesomeIcon icon={faChevronRight} />
-                            </a>
+                            </button>
                         </div>
                     </div>
                 }
@@ -468,7 +468,7 @@ const Orders = () => {
                             endDate: selectedDate
                         };
 
-                        await axios.put(`https://api.parking.numerum.site/api/Orders/${order.id}`, orderDto);
+                        await axios.put(`https://api.parking.numerum.team/api/Orders/${order.id}`, orderDto);
                         fetchOrders();
                     }
                 }

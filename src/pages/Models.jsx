@@ -39,7 +39,7 @@ const Models = () => {
 
     const fetchModels = async () => {
         try {
-            const response = await axios.get('https://api.parking.numerum.site/api/Models');
+            const response = await axios.get('https://api.parking.numerum.team/api/Models');
             setModels(response.data);
         } catch (error) {
             console.error('Error fetching models:', error);
@@ -48,7 +48,7 @@ const Models = () => {
 
     const fetchMarks = async () => {
         try {
-            const response = await axios.get('https://api.parking.numerum.site/api/Marks');
+            const response = await axios.get('https://api.parking.numerum.team/api/Marks');
             setMarks(response.data);
         } catch (error) {
             console.error('Error fetching marks:', error);
@@ -71,9 +71,9 @@ const Models = () => {
 
         try {
             if (editingModelId) {
-                await axios.put(`https://api.parking.numerum.site/api/Models/${editingModelId}`, newModel);
+                await axios.put(`https://api.parking.numerum.team/api/Models/${editingModelId}`, newModel);
             } else {
-                await axios.post('https://api.parking.numerum.site/api/Models', newModel);
+                await axios.post('https://api.parking.numerum.team/api/Models', newModel);
             }
             fetchModels();
             resetForm();
@@ -94,7 +94,7 @@ const Models = () => {
 
     const handleDelete = async (modelId) => {
         try {
-            await axios.delete(`https://api.parking.numerum.site/api/Models/${modelId}`);
+            await axios.delete(`https://api.parking.numerum.team/api/Models/${modelId}`);
             fetchModels();
         } catch (error) {
             console.error('Error deleting model:', error);

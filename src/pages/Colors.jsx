@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import SelectionDialog from '../components/SelectionDialog.jsx';
 
 const Colors = () => {
     const [colors, setColors] = useState([]);
@@ -30,7 +29,7 @@ const Colors = () => {
 
     const fetchColors = async () => {
         try {
-            const response = await axios.get('https://api.parking.numerum.site/api/Colors');
+            const response = await axios.get('https://api.parking.numerum.team/api/Colors');
             setColors(response.data);
         } catch (error) {
             console.error('Error fetching colors:', error);
@@ -52,9 +51,9 @@ const Colors = () => {
 
         try {
             if (editingColorId) {
-                await axios.put(`https://api.parking.numerum.site/api/Colors/${editingColorId}`, newColor);
+                await axios.put(`https://api.parking.numerum.team/api/Colors/${editingColorId}`, newColor);
             } else {
-                await axios.post('https://api.parking.numerum.site/api/Colors', newColor);
+                await axios.post('https://api.parking.numerum.team/api/Colors', newColor);
             }
             fetchColors();
             setNewColor({ id: '', name: '', hex: '' });
@@ -71,7 +70,7 @@ const Colors = () => {
 
     const handleDelete = async (colorId) => {
         try {
-            await axios.delete(`https://api.parking.numerum.site/api/Colors/${colorId}`);
+            await axios.delete(`https://api.parking.numerum.team/api/Colors/${colorId}`);
             fetchColors();
         } catch (error) {
             console.error('Error deleting color:', error);

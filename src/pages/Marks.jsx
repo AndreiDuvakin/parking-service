@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import SelectionDialog from '../components/SelectionDialog.jsx';
 
 const Marks = () => {
     const [marks, setMarks] = useState([]);
@@ -30,7 +29,7 @@ const Marks = () => {
 
     const fetchMarks = async () => {
         try {
-            const response = await axios.get('https://api.parking.numerum.site/api/Marks');
+            const response = await axios.get('https://api.parking.numerum.team/api/Marks');
             setMarks(response.data);
         } catch (error) {
             console.error('Error fetching marks:', error);
@@ -52,9 +51,9 @@ const Marks = () => {
 
         try {
             if (editingMarkId) {
-                await axios.put(`https://api.parking.numerum.site/api/Marks/${editingMarkId}`, newMark);
+                await axios.put(`https://api.parking.numerum.team/api/Marks/${editingMarkId}`, newMark);
             } else {
-                await axios.post('https://api.parking.numerum.site/api/Marks', newMark);
+                await axios.post('https://api.parking.numerum.team/api/Marks', newMark);
             }
             fetchMarks();
             setNewMark({ name: '' });
@@ -71,7 +70,7 @@ const Marks = () => {
 
     const handleDelete = async (markId) => {
         try {
-            await axios.delete(`https://api.parking.numerum.site/api/Marks/${markId}`);
+            await axios.delete(`https://api.parking.numerum.team/api/Marks/${markId}`);
             fetchMarks();
         } catch (error) {
             console.error('Error deleting mark:', error);

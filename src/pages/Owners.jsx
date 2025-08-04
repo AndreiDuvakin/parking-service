@@ -36,7 +36,7 @@ const Owners = () => {
 
     const fetchOwners = async () => {
         try {
-            const response = await axios.get('https://api.parking.numerum.site/api/owners');
+            const response = await axios.get('https://api.parking.numerum.team/api/owners');
             console.log()
             setOwners(response.data);
         } catch (error) {
@@ -68,9 +68,9 @@ const Owners = () => {
 
         try {
             if (editingOwnerId) {
-                await axios.put(`https://api.parking.numerum.site/api/owners/${editingOwnerId}`, ownerDto);
+                await axios.put(`https://api.parking.numerum.team/api/owners/${editingOwnerId}`, ownerDto);
             } else {
-                await axios.post('https://api.parking.numerum.site/api/owners', ownerDto);
+                await axios.post('https://api.parking.numerum.team/api/owners', ownerDto);
             }
             fetchOwners();
             setNewOwner({
@@ -113,7 +113,7 @@ const Owners = () => {
 
     const handleDelete = async (ownerId) => {
         try {
-            await axios.delete(`https://api.parking.numerum.site/api/owners/${ownerId}`);
+            await axios.delete(`https://api.parking.numerum.team/api/owners/${ownerId}`);
             fetchOwners();
         } catch (error) {
             console.error('Error deleting owner:', error);

@@ -57,7 +57,7 @@ const Cars = () => {
 
     const fetchCars = async () => {
         try {
-            const response = await axios.get('https://api.parking.numerum.site/api/Cars');
+            const response = await axios.get('https://api.parking.numerum.team/api/Cars');
             setCars(response.data);
         } catch (error) {
             console.error('Error fetching cars:', error);
@@ -66,7 +66,7 @@ const Cars = () => {
 
     const fetchModels = async () => {
         try {
-            const response = await axios.get('https://api.parking.numerum.site/api/Models');
+            const response = await axios.get('https://api.parking.numerum.team/api/Models');
             setModels(response.data);
         } catch (error) {
             console.error('Error fetching models:', error);
@@ -75,7 +75,7 @@ const Cars = () => {
 
     const fetchMarks = async () => {
         try {
-            const response = await axios.get('https://api.parking.numerum.site/api/Marks');
+            const response = await axios.get('https://api.parking.numerum.team/api/Marks');
             setMarks(response.data);
         } catch (error) {
             console.error('Error fetching marks:', error);
@@ -84,7 +84,7 @@ const Cars = () => {
 
     const fetchColors = async () => {
         try {
-            const response = await axios.get('https://api.parking.numerum.site/api/Colors');
+            const response = await axios.get('https://api.parking.numerum.team/api/Colors');
             setColors(response.data);
         } catch (error) {
             console.error('Error fetching colors:', error);
@@ -93,7 +93,7 @@ const Cars = () => {
 
     const fetchOwners = async () => {
         try {
-            const response = await axios.get('https://api.parking.numerum.site/api/Owners');
+            const response = await axios.get('https://api.parking.numerum.team/api/Owners');
             setOwners(response.data);
         } catch (error) {
             console.error('Error fetching owners:', error);
@@ -122,9 +122,9 @@ const Cars = () => {
 
         try {
             if (editingCarId) {
-                await axios.put(`https://api.parking.numerum.site/api/Cars/${editingCarId}`, carDto);
+                await axios.put(`https://api.parking.numerum.team/api/Cars/${editingCarId}`, carDto);
             } else {
-                await axios.post('https://api.parking.numerum.site/api/Cars', carDto);
+                await axios.post('https://api.parking.numerum.team/api/Cars', carDto);
             }
             fetchCars();
             setNewCar({
@@ -163,7 +163,7 @@ const Cars = () => {
 
     const handleDelete = async (carId) => {
         try {
-            await axios.delete(`https://api.parking.numerum.site/api/Cars/${carId}`);
+            await axios.delete(`https://api.parking.numerum.team/api/Cars/${carId}`);
             fetchCars();
         } catch (error) {
             console.error('Error deleting car:', error);

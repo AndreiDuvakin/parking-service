@@ -29,7 +29,7 @@ const Floors = () => {
 
     const fetchFloors = async () => {
         try {
-            const response = await axios.get('https://api.parking.numerum.site/api/Floors');
+            const response = await axios.get('https://api.parking.numerum.team/api/Floors');
             setFloors(response.data);
         } catch (error) {
             console.error('Error fetching floors:', error);
@@ -51,9 +51,9 @@ const Floors = () => {
 
         try {
             if (editingFloorId) {
-                await axios.put(`https://api.parking.numerum.site/api/Floors/${editingFloorId}`, newFloor);
+                await axios.put(`https://api.parking.numerum.team/api/Floors/${editingFloorId}`, newFloor);
             } else {
-                await axios.post('https://api.parking.numerum.site/api/Floors', newFloor);
+                await axios.post('https://api.parking.numerum.team/api/Floors', newFloor);
             }
             fetchFloors();
             setNewFloor({ number: '', freeCount: 0 });
@@ -70,7 +70,7 @@ const Floors = () => {
 
     const handleDelete = async (floorId) => {
         try {
-            await axios.delete(`https://api.parking.numerum.site/api/Floors/${floorId}`);
+            await axios.delete(`https://api.parking.numerum.team/api/Floors/${floorId}`);
             fetchFloors();
         } catch (error) {
             console.error('Error deleting floor:', error);

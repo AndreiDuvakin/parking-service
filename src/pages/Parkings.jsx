@@ -40,7 +40,7 @@ const Parkings = () => {
 
     const fetchParkingPlaces = async () => {
         try {
-            const response = await axios.get('https://api.parking.numerum.site/api/parkingplaces');
+            const response = await axios.get('https://api.parking.numerum.team/api/parkingplaces');
             setParkingPlaces(response.data);
         } catch (error) {
             console.error('Error fetching parking places:', error);
@@ -49,7 +49,7 @@ const Parkings = () => {
 
     const fetchFloors = async () => {
         try {
-            const response = await axios.get('https://api.parking.numerum.site/api/floors');
+            const response = await axios.get('https://api.parking.numerum.team/api/floors');
             setFloors(response.data);
         } catch (error) {
             console.error('Error fetching floors:', error);
@@ -83,9 +83,9 @@ const Parkings = () => {
 
         try {
             if (editingParkingPlaceId) {
-                await axios.put(`https://api.parking.numerum.site/api/parkingplaces/${editingParkingPlaceId}`, parkingPlaceDto);
+                await axios.put(`https://api.parking.numerum.team/api/parkingplaces/${editingParkingPlaceId}`, parkingPlaceDto);
             } else {
-                await axios.post('https://api.parking.numerum.site/api/parkingplaces', parkingPlaceDto);
+                await axios.post('https://api.parking.numerum.team/api/parkingplaces', parkingPlaceDto);
             }
             fetchParkingPlaces();
             setNewParkingPlace({
@@ -125,7 +125,7 @@ const Parkings = () => {
 
     const handleDelete = async (parkingPlaceId) => {
         try {
-            await axios.delete(`https://api.parking.numerum.site/api/parkingplaces/${parkingPlaceId}`);
+            await axios.delete(`https://api.parking.numerum.team/api/parkingplaces/${parkingPlaceId}`);
             fetchParkingPlaces();
         } catch (error) {
             console.error('Error deleting parking place:', error);
