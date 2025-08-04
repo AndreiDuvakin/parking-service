@@ -123,4 +123,4 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-app.Run("https://localhost:7112");
+app.Run("http://0.0.0.0:5000");

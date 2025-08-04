@@ -9,7 +9,11 @@
 *.user
 *.userosscache
 *.sln.docstates
-
+Parking/appsettings.json
+Parking/Properties/launchSettings.json
+Parking/appsettings.Development.json Parking/appsettings.json
+Infrastructure/Parking.Infrastructure.Data/ApplicationDbContext.cs
+.idea
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 

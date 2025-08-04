@@ -1,6 +1,6 @@
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Host=188.68.221.227;Port=5432;Database=parking_db;Username=parking_user;Password=cf23-h-5n-bq-43f-g65-n—wda3fkjn45jhg4;"
+    "DefaultConnection": "Host=your_host;Port=your_port;Database=your_database;Username=your_user;Password=your_password;"
   },
   "Logging": {
     "LogLevel": {
