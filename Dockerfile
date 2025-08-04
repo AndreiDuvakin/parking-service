@@ -1,8 +1,8 @@
-FROM node:14 as builder
+FROM node:14 AS builder
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY package.json package-lock.json ./
 
 RUN npm install
 
@@ -16,7 +16,7 @@ WORKDIR /app
 
 RUN npm install -g serve
 
-COPY --from=d /app/build /app
+COPY --from=builder /app/build /app
 
 EXPOSE 3000
 

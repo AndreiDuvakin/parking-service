@@ -4,8 +4,6 @@ import SelectionDialog from '../components/SelectionDialog.jsx';
 import EndDateDialog from '../components/EndDateDialog.jsx';
 import ParkingPlacesInteractiveTable from '../components/ParkingPlacesTable.jsx';
 import './Orders.css';
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faChevronLeft, faChevronRight} from "@fortawesome/free-solid-svg-icons";
 
 const Orders = () => {
     const user = JSON.parse(localStorage.getItem('user'));
@@ -328,7 +326,7 @@ const Orders = () => {
                     <div className="mt-3 d-flex align-items-center mb-3">
                         <div className="col-4">
                             <button className="btn btn-link" onClick={() => handleFloorChange(-1)}>
-                                <FontAwesomeIcon icon={faChevronLeft} />
+                                {"<"}
                             </button>
                         </div>
                         <div className="col-4 text-center">
@@ -336,7 +334,7 @@ const Orders = () => {
                         </div>
                         <div className="col-4 text-right">
                             <button className="btn btn-link" onClick={() => handleFloorChange(1)}>
-                                <FontAwesomeIcon icon={faChevronRight} />
+                                {">"}
                             </button>
                         </div>
                     </div>

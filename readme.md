@@ -3,7 +3,11 @@
 Данный проект был разработан командой Numerum во время интенсива по веб разработке в ММК-Информсервис. Приложение
 моделирует управление парковкой для автомобилей - это было основным заданием интенсива.
 
-API Доступно по адресу [api.parking.numerum.team](https://api.parking.numerum.team)
+API Доступно по адресу [api.parking.numerum.team](https://api.parking.numerum.team)  
+WEB Доступно по адресу [parking.numerum.team](https://parking.numerum.team)
+
+Репозиторий API: https://github.com/AndreiDuvakin/Parking.git
+Репозиторий WEB: https://github.com/AndreiDuvakin/ParkingWeb.git
 
 ## ВНИМАНИЕ
 
@@ -27,4 +31,10 @@ API Доступно по адресу [api.parking.numerum.team](https://api.pa
 
 ```bash
 helm upgrade --install parking-api-app k8s/helm/parking-api --namespace parking-api --create-namespace
+```
+
+### Запуск WEB
+
+```bash
+helm upgrade --install parking-web-app k8s/helm/parking-web --namespace parking-web --create-namespace
 ```

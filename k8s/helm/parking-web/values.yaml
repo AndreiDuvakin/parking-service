@@ -1,13 +1,13 @@
 replicaCount: 1
 
 image:
-  repository: andreiduvakin/parking-api
+  repository: andreiduvakin/parking-web
   tag: latest
   pullPolicy: Always
 
 service:
   type: ClusterIP
-  port: 5000
+  port: 3000
 
 resources:
   limits:
@@ -15,9 +15,9 @@ resources:
     cpu: 200m
 
 ingress:
-  secretTLSName: parking-api-tls-secret
+  secretTLSName: parking-web-tls-secret
 
-  domain: api.parking.numerum.team
+  domain: parking.numerum.team
 
   path: /
   pathType: Prefix
