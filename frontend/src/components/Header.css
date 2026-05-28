@@ -1,0 +1,80 @@
+.logo-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-text {
+    height: 20px;
+    transition: opacity 2s ease-in-out;
+    z-index: 10;
+}
+
+.logo-r-2 {
+    margin-right: 3rem;
+    margin-left: -0.7rem;
+}
+
+.logo-l-2 {
+    margin-left: 1.5rem;
+}
+
+.logo-r-1 {
+    margin-right: 4rem;
+    margin-left: -2rem;
+}
+
+.rotating-logo {
+    height: 70px;
+    animation: rotate 5s linear infinite;
+    transition: transform 0.5s ease-in-out;
+    cursor: pointer;
+    position: absolute;
+    z-index: 2;
+}
+
+.rotating-logo.expanded {
+    transform: scale(3);
+}
+
+.logo-text.hidden {
+    opacity: 0;
+}
+
+.navbar-nav {
+    margin-left: 20px;
+}
+
+.nav-link {
+    text-align: center;
+    width: 6rem !important;
+    margin: 0.1rem;
+    border-radius: 0.5rem !important;
+}
+
+.nav-link.active {
+    color: #ffffff !important;
+    background-color: #007bff !important;
+    border: 1px solid #007bff;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+}
+
+.nav-item .btn-primary.active {
+    color: #ffffff !important;
+    background-color: #007bff !important;
+    border: 1px solid #007bff;
+    border-radius: 0.25rem;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

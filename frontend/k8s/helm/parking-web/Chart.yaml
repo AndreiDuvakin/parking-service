@@ -1,0 +1,5 @@
+apiVersion: v2
+name: parking-web-app
+description: Parking Web project
+version: 0.1.0
+appVersion: "1.0"

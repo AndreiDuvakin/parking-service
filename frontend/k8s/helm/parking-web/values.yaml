@@ -1,0 +1,23 @@
+replicaCount: 1
+
+image:
+  repository: andreiduvakin/parking-web
+  tag: latest
+  pullPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 3000
+
+resources:
+  limits:
+    memory: 128Mi
+    cpu: 200m
+
+ingress:
+  secretTLSName: parking-web-tls-secret
+
+  domain: parking.numerum.team
+
+  path: /
+  pathType: Prefix
